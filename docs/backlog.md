@@ -42,6 +42,8 @@ Priority: **P1** next after the current plan · **P2** valuable later · **P3** 
 | B-31 | `find_short_shipments` leaves out items that never arrived at all (no delivery line) | P2 | M8 design |
 | B-32 | Orders that list the same item twice: add up the order side too | P3 | M8 design |
 | B-33 | Join a second invoice with a misread order number to its order | P2 | M8 design |
+| B-34 | Flag unlikely dates for review (an order dated years before its invoice, or after it): 11 of 12 misread dates were not flagged | P1 | M8 testing |
+| B-35 | Re-read a scan in parts when the AI returns far fewer lines than the subtotal implies (S0227: 1 of 12 lines, and the second try didn't fix it) | P2 | M8 testing |
 
 ## Tech debt
 

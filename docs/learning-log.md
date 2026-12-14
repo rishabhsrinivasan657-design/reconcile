@@ -753,3 +753,22 @@ tore it all down and confirmed nothing was left, deployed again, merged PR #8, a
 - **1.0.0 means "the plan is done",** not "finished forever". The backlog holds what comes next.
 
 **Remember:** a deploy isn't done until you've also proven you can undo it.
+
+---
+
+## M8 · Design, implementation, and testing (2026-12-14)
+
+**In one line:** a perfect score on a small test says little, so we built a hard one and let it find bugs.
+
+**What we did:** grew the test from 17 to 771 problems, added situations it had never covered, and
+fixed what it exposed: 114 missed problems and 505 false alarms became 0 and 7.
+
+**Key ideas**
+- **Test new situations, not just more of the same.** 768 more old-style problems were all found. A
+  few hand-made new ones exposed four bugs.
+- **Include harmless cases.** Half of being right is staying quiet when nothing is wrong.
+- **Let a score go down honestly.** Harder documents lowered the AI-read score. We lowered the
+  baseline with a written reason instead of dropping the hard ones.
+- **Break it on purpose.** A check you've never seen fail might not be checking anything.
+
+**Remember:** 100% is a statement about the test as much as about the system.
