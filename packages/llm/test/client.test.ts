@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { BudgetExceeded, SpendLedger } from '../src/budget.ts';
 import { MemoryCacheStore } from '../src/cache.ts';
-import { LlmClient, ReplayMiss, type Invoker } from '../src/client.ts';
+import { InvalidAnswer, LlmClient, ReplayMiss, type Invoker } from '../src/client.ts';
 import { LlmEnv } from '../src/env.ts';
 import { DailyBudgetExceeded, RateLimiter } from '../src/limiter.ts';
 import { estimateCost } from '../src/prices.ts';
@@ -284,6 +284,27 @@ describe('validation and repair', () => {
       }).generateStructured(req()),
     ).rejects.toThrow(/after one repair/);
     expect(sink.calls.at(-1)?.error).toMatch(/schema validation failed/);
+  });
+
+  it('records the bad answer: replay fails the same way, a live run asks again (M8)', async () => {
+    const cache = new MemoryCacheStore();
+    let n = 0;
+    const make = (mode: 'live' | 'replay') =>
+      new LlmClient({
+        env: testEnv(),
+        cache,
+        mode,
+        clock: fakeClock(),
+        invoker: async () => ({
+          parsed: ++n <= 2 ? { nope: true } : { total: '10.00' },
+          usage: { inputTokens: 1, outputTokens: 1 },
+        }),
+      });
+    await expect(make('live').generateStructured(req())).rejects.toThrow(InvalidAnswer);
+    await expect(make('replay').generateStructured(req())).rejects.toThrow(InvalidAnswer);
+    expect(n).toBe(2);
+    expect((await make('live').generateStructured(req())).data).toEqual({ total: '10.00' });
+    expect((await make('replay').generateStructured(req())).data).toEqual({ total: '10.00' });
   });
 });
 
