@@ -10,7 +10,7 @@ Priority: **P1** next after the current plan · **P2** valuable later · **P3** 
 | ID | Item | Priority | Source |
 |---|---|---|---|
 | B-01 | Retailer deductions: a deduction/remittance document type, `DEDUCTION` exception, matching against shipments | P1 | PRD A1 |
-| B-02 | Partial receipts: multiple receiving reports per PO | P2 | PRD A6 |
+| B-02 | Partial receipts: multiple receiving reports per PO (in progress: M8 AC-5) | P2 | PRD A6 |
 | B-03 | UOM conversion (case ↔ each) | P2 | PRD A5 |
 | B-04 | Per-vendor tolerance overrides in the UI | P2 | CLAUDE.md |
 | B-05 | Multi-user auth and roles (clerk, manager, auditor) | P2 | PRD non-goals |
@@ -38,6 +38,10 @@ Priority: **P1** next after the current plan · **P2** valuable later · **P3** 
 | B-27 | Deploy on merge from GitHub Actions (AWS sign-in through OIDC, no stored keys) | P3 | M7 retro |
 | B-28 | Deploy as a non-root admin user (IAM Identity Center) instead of the account's root user | P2 | M7 testing |
 | B-29 | Back up the live demo's database (a snapshot before each update) | P3 | M7 retro |
+| B-30 | Surprise charges (e.g. freight nobody agreed to): needs an agreed-freight field on orders first | P2 | M8 requirements |
+| B-31 | `find_short_shipments` leaves out items that never arrived at all (no delivery line) | P2 | M8 design |
+| B-32 | Orders that list the same item twice: add up the order side too | P3 | M8 design |
+| B-33 | Join a second invoice with a misread order number to its order | P2 | M8 design |
 
 ## Tech debt
 
