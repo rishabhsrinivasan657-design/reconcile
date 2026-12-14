@@ -1,0 +1,223 @@
+{
+  "keyParts": ["2c255a61ac7f2a701c7a8a1a88917d584cc50d0627eaeb962731ee687824358a"],
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "extract.v2",
+  "data": {
+    "docType": "RR",
+    "vendorName": {
+      "v": "LUMEN HOME CARE",
+      "c": 1,
+      "p": 1,
+      "b": [195, 82, 204, 199]
+    },
+    "docNumber": {
+      "v": "RCV-507282",
+      "c": 1,
+      "p": 1,
+      "b": [127, 245, 135, 324]
+    },
+    "poNumber": {
+      "v": "HP-PO-107987",
+      "c": 1,
+      "p": 1,
+      "b": [127, 673, 135, 768]
+    },
+    "date": {
+      "v": "2026-07-30",
+      "c": 1,
+      "p": 1,
+      "b": [142, 246, 150, 331]
+    },
+    "dueDate": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "lines": [
+      {
+        "sku": {
+          "v": "LM-16067",
+          "c": 1,
+          "p": 1,
+          "b": [283, 222, 291, 280]
+        },
+        "description": {
+          "v": "Lumen Lemon Dish Soap, 44 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": [283, 337, 291, 566]
+        },
+        "qty": {
+          "v": 24,
+          "c": 1,
+          "p": 1,
+          "b": [283, 136, 290, 149]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [283, 164, 290, 177]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "LM-16397",
+          "c": 1,
+          "p": 1,
+          "b": [298, 222, 306, 280]
+        },
+        "description": {
+          "v": "Lumen Lavender All-Purpose Cleaner, 32 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": [298, 337, 307, 658]
+        },
+        "qty": {
+          "v": 1,
+          "c": 1,
+          "p": 1,
+          "b": [298, 143, 306, 149]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [298, 164, 306, 177]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "LM-16684",
+          "c": 1,
+          "p": 1,
+          "b": [313, 222, 321, 280]
+        },
+        "description": {
+          "v": "Lumen Lavender All-Purpose Cleaner, 128 fl oz refill",
+          "c": 1,
+          "p": 1,
+          "b": [313, 337, 321, 718]
+        },
+        "qty": {
+          "v": 8,
+          "c": 1,
+          "p": 1,
+          "b": [313, 143, 321, 149]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [313, 164, 321, 177]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "LM-16861",
+          "c": 1,
+          "p": 1,
+          "b": [328, 222, 336, 280]
+        },
+        "description": {
+          "v": "Lumen Unscented All-Purpose Cleaner, 32 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": [328, 337, 337, 668]
+        },
+        "qty": {
+          "v": 3,
+          "c": 1,
+          "p": 1,
+          "b": [328, 143, 336, 149]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [328, 164, 336, 177]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      }
+    ],
+    "subtotal": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "tax": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "shipping": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "total": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    }
+  },
+  "usage": {
+    "inputTokens": 1575,
+    "outputTokens": 910
+  },
+  "latencyMs": 3359,
+  "costUsd": 0.0027475
+}

@@ -1,0 +1,565 @@
+{
+  "keyParts": ["a4971793655f2979b7f4d68d794764f5319d0e7dd903d3fdb4c55714764db416"],
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "extract.v2",
+  "data": {
+    "docType": "RR",
+    "vendorName": {
+      "v": "HARVEST MILL BAKERY INC.",
+      "c": 0.9,
+      "p": 1,
+      "b": [182, 97, 196, 285]
+    },
+    "docNumber": {
+      "v": "RCV-508286",
+      "c": 0.9,
+      "p": 1,
+      "b": [118, 264, 128, 344]
+    },
+    "poNumber": {
+      "v": "HP-PO-108539",
+      "c": 0.9,
+      "p": 1,
+      "b": [132, 692, 143, 786]
+    },
+    "date": {
+      "v": "2026-08-01",
+      "c": 0.9,
+      "p": 1,
+      "b": [133, 264, 143, 350]
+    },
+    "dueDate": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "lines": [
+      {
+        "sku": {
+          "v": "HR-13166",
+          "c": 0.9,
+          "p": 1,
+          "b": [274, 230, 283, 293]
+        },
+        "description": {
+          "v": "Harvest Mill Maple Pecan Granola, 24 oz",
+          "c": 0.9,
+          "p": 1,
+          "b": [277, 341, 295, 639]
+        },
+        "qty": {
+          "v": 32,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": [274, 166, 283, 188]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "HR-13183",
+          "c": 0.9,
+          "p": 1,
+          "b": [289, 229, 298, 291]
+        },
+        "description": {
+          "v": "Harvest Mill Coconut Cashew Granola, 24 oz",
+          "c": 0.9,
+          "p": 1,
+          "b": [293, 346, 310, 658]
+        },
+        "qty": {
+          "v": 33,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": [287, 166, 297, 189]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "HR-13235",
+          "c": 0.9,
+          "p": 1,
+          "b": [304, 228, 313, 292]
+        },
+        "description": {
+          "v": "Harvest Mill Honey Almond Granola, 12 oz",
+          "c": 0.9,
+          "p": 1,
+          "b": [308, 340, 323, 640]
+        },
+        "qty": {
+          "v": 45,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": [302, 165, 313, 187]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "HR-13263",
+          "c": 0.9,
+          "p": 1,
+          "b": [319, 230, 327, 291]
+        },
+        "description": {
+          "v": "Harvest Mill Dark Chocolate Granola, 24 oz",
+          "c": 0.9,
+          "p": 1,
+          "b": [322, 342, 339, 655]
+        },
+        "qty": {
+          "v": 37,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": [317, 167, 326, 188]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "HR-13418",
+          "c": 0.9,
+          "p": 1,
+          "b": [333, 228, 342, 291]
+        },
+        "description": {
+          "v": "Harvest Mill Sea Salt Seed Crackers, 9 oz",
+          "c": 0.9,
+          "p": 1,
+          "b": [336, 343, 355, 644]
+        },
+        "qty": {
+          "v": 53,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": [331, 166, 341, 189]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "HR-13424",
+          "c": 0.9,
+          "p": 1,
+          "b": [348, 227, 358, 290]
+        },
+        "description": {
+          "v": "Harvest Mill Maple Pecan Granola, 12 oz",
+          "c": 0.9,
+          "p": 1,
+          "b": [352, 343, 369, 634]
+        },
+        "qty": {
+          "v": 23,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": [347, 168, 357, 187]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "HR-13521",
+          "c": 0.9,
+          "p": 1,
+          "b": [363, 229, 373, 291]
+        },
+        "description": {
+          "v": "Harvest Mill Everything Seed Crackers, 9 oz",
+          "c": 0.9,
+          "p": 1,
+          "b": [367, 341, 385, 659]
+        },
+        "qty": {
+          "v": 12,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": [362, 168, 371, 185]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "HR-13595",
+          "c": 0.9,
+          "p": 1,
+          "b": [378, 228, 387, 290]
+        },
+        "description": {
+          "v": "Harvest Mill Dark Chocolate Granola, 12 oz",
+          "c": 0.9,
+          "p": 1,
+          "b": [381, 340, 399, 657]
+        },
+        "qty": {
+          "v": 40,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": [377, 167, 386, 187]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "HR-13655",
+          "c": 0.9,
+          "p": 1,
+          "b": [394, 228, 402, 291]
+        },
+        "description": {
+          "v": "Harvest Mill Coconut Cashew Granola, 12 oz",
+          "c": 0.9,
+          "p": 1,
+          "b": [398, 339, 415, 650]
+        },
+        "qty": {
+          "v": 59,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": [392, 167, 401, 186]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "HR-13781",
+          "c": 0.9,
+          "p": 1,
+          "b": [408, 228, 416, 291]
+        },
+        "description": {
+          "v": "Harvest Mill Sea Salt Seed Crackers, 5 oz",
+          "c": 0.9,
+          "p": 1,
+          "b": [412, 339, 431, 643]
+        },
+        "qty": {
+          "v": 32,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": [407, 165, 416, 187]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "HR-13802",
+          "c": 0.9,
+          "p": 1,
+          "b": [423, 227, 432, 290]
+        },
+        "description": {
+          "v": "Harvest Mill Rosemary Seed Crackers, 5 oz",
+          "c": 0.9,
+          "p": 1,
+          "b": [428, 339, 444, 642]
+        },
+        "qty": {
+          "v": 20,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": [422, 165, 431, 188]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "HR-13860",
+          "c": 0.9,
+          "p": 1,
+          "b": [437, 227, 446, 289]
+        },
+        "description": {
+          "v": "Harvest Mill Honey Almond Granola, 24 oz",
+          "c": 0.9,
+          "p": 1,
+          "b": [442, 337, 460, 634]
+        },
+        "qty": {
+          "v": 32,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": [437, 166, 446, 185]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "HR-13874",
+          "c": 0.9,
+          "p": 1,
+          "b": [453, 227, 462, 289]
+        },
+        "description": {
+          "v": "Harvest Mill Rosemary Seed Crackers, 9 oz",
+          "c": 0.9,
+          "p": 1,
+          "b": [457, 337, 476, 640]
+        },
+        "qty": {
+          "v": 26,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": [452, 166, 461, 185]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      }
+    ],
+    "subtotal": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "tax": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "shipping": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "total": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    }
+  },
+  "usage": {
+    "inputTokens": 1575,
+    "outputTokens": 2012
+  },
+  "latencyMs": 4794,
+  "costUsd": 0.0055025
+}

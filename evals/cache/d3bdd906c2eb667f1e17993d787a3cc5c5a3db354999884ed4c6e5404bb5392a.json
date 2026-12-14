@@ -1,0 +1,527 @@
+{
+  "keyParts": ["27e971c19c2a2ce3a790f6816a7bf9c4dc0babd710d16b267de6fb8832bccc33"],
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "extract.v2",
+  "data": {
+    "docType": "RR",
+    "vendorName": {
+      "v": "KELP & STONE NATURALS",
+      "c": 1,
+      "p": 1,
+      "b": [196, 81, 203, 246]
+    },
+    "docNumber": {
+      "v": "RCV-509910",
+      "c": 1,
+      "p": 1,
+      "b": [126, 245, 133, 322]
+    },
+    "poNumber": {
+      "v": "HP-PO-109434",
+      "c": 1,
+      "p": 1,
+      "b": [126, 672, 133, 766]
+    },
+    "date": {
+      "v": "2026-07-07",
+      "c": 1,
+      "p": 1,
+      "b": [142, 245, 149, 331]
+    },
+    "dueDate": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "lines": [
+      {
+        "sku": {
+          "v": "KLPS21052",
+          "c": 1,
+          "p": 1,
+          "b": [282, 222, 289, 287]
+        },
+        "description": {
+          "v": "Kelp & Stone Wasabi Seaweed Snacks, 0.17 oz 12-pk",
+          "c": 1,
+          "p": 1,
+          "b": [282, 336, 290, 696]
+        },
+        "qty": {
+          "v": 39,
+          "c": 1,
+          "p": 1,
+          "b": [282, 136, 289, 149]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [282, 163, 289, 178]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "KLPS21081",
+          "c": 1,
+          "p": 1,
+          "b": [298, 222, 305, 287]
+        },
+        "description": {
+          "v": "Kelp & Stone Beef Bone Broth, 16 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": [298, 336, 306, 616]
+        },
+        "qty": {
+          "v": 18,
+          "c": 1,
+          "p": 1,
+          "b": [298, 136, 305, 149]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [298, 163, 305, 178]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "KLPS21091",
+          "c": 1,
+          "p": 1,
+          "b": [313, 222, 320, 287]
+        },
+        "description": {
+          "v": "Kelp & Stone Teriyaki Seaweed Snacks, 0.17 oz 12-pk",
+          "c": 1,
+          "p": 1,
+          "b": [313, 336, 322, 711]
+        },
+        "qty": {
+          "v": 41,
+          "c": 1,
+          "p": 1,
+          "b": [313, 136, 320, 149]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [313, 163, 320, 178]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "KLPS21222",
+          "c": 1,
+          "p": 1,
+          "b": [329, 222, 336, 287]
+        },
+        "description": {
+          "v": "Kelp & Stone Sesame Seaweed Snacks, 0.35 oz 6-pk",
+          "c": 1,
+          "p": 1,
+          "b": [329, 336, 336, 688]
+        },
+        "qty": {
+          "v": 13,
+          "c": 1,
+          "p": 1,
+          "b": [329, 136, 336, 149]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [329, 163, 336, 178]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "KLPS21332",
+          "c": 1,
+          "p": 1,
+          "b": [344, 222, 351, 287]
+        },
+        "description": {
+          "v": "Kelp & Stone Sesame Seaweed Snacks, 0.17 oz 12-pk",
+          "c": 1,
+          "p": 1,
+          "b": [344, 336, 352, 696]
+        },
+        "qty": {
+          "v": 31,
+          "c": 1,
+          "p": 1,
+          "b": [344, 136, 351, 149]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [344, 163, 351, 178]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "KLPS21367",
+          "c": 1,
+          "p": 1,
+          "b": [360, 222, 367, 287]
+        },
+        "description": {
+          "v": "Kelp & Stone Sea Salt Seaweed Snacks, 0.17 oz 12-pk",
+          "c": 1,
+          "p": 1,
+          "b": [360, 336, 368, 711]
+        },
+        "qty": {
+          "v": 7,
+          "c": 1,
+          "p": 1,
+          "b": [360, 143, 367, 149]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [360, 163, 367, 178]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "KLPS21369",
+          "c": 1,
+          "p": 1,
+          "b": [375, 222, 382, 287]
+        },
+        "description": {
+          "v": "Kelp & Stone Teriyaki Seaweed Snacks, 0.35 oz 6-pk",
+          "c": 1,
+          "p": 1,
+          "b": [375, 336, 383, 704]
+        },
+        "qty": {
+          "v": 24,
+          "c": 1,
+          "p": 1,
+          "b": [375, 136, 382, 149]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [375, 163, 382, 178]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "KLPS21371",
+          "c": 1,
+          "p": 1,
+          "b": [391, 222, 398, 287]
+        },
+        "description": {
+          "v": "Kelp & Stone Beef Bone Broth, 32 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": [391, 336, 398, 616]
+        },
+        "qty": {
+          "v": 28,
+          "c": 1,
+          "p": 1,
+          "b": [391, 136, 398, 149]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [391, 163, 398, 178]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "KLPS21439",
+          "c": 1,
+          "p": 1,
+          "b": [406, 222, 413, 287]
+        },
+        "description": {
+          "v": "Kelp & Stone Mushroom Miso Bone Broth, 16 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": [406, 336, 414, 683]
+        },
+        "qty": {
+          "v": 25,
+          "c": 1,
+          "p": 1,
+          "b": [406, 136, 413, 149]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [406, 163, 413, 178]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "KLPS21516",
+          "c": 1,
+          "p": 1,
+          "b": [422, 222, 429, 287]
+        },
+        "description": {
+          "v": "Kelp & Stone Sea Salt Seaweed Snacks, 0.35 oz 6-pk",
+          "c": 1,
+          "p": 1,
+          "b": [422, 336, 430, 704]
+        },
+        "qty": {
+          "v": 10,
+          "c": 1,
+          "p": 1,
+          "b": [422, 136, 429, 149]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [422, 163, 429, 178]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "KLPS21714",
+          "c": 1,
+          "p": 1,
+          "b": [437, 222, 444, 287]
+        },
+        "description": {
+          "v": "Kelp & Stone Chicken Bone Broth, 32 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": [437, 336, 445, 638]
+        },
+        "qty": {
+          "v": 48,
+          "c": 1,
+          "p": 1,
+          "b": [437, 136, 444, 149]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [437, 163, 444, 178]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "KLPS21798",
+          "c": 1,
+          "p": 1,
+          "b": [452, 222, 460, 287]
+        },
+        "description": {
+          "v": "Kelp & Stone Wasabi Seaweed Snacks, 0.35 oz 6-pk",
+          "c": 1,
+          "p": 1,
+          "b": [452, 336, 460, 688]
+        },
+        "qty": {
+          "v": 39,
+          "c": 1,
+          "p": 1,
+          "b": [452, 136, 459, 149]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [452, 163, 459, 178]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      }
+    ],
+    "subtotal": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "tax": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "shipping": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "total": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    }
+  },
+  "usage": {
+    "inputTokens": 1575,
+    "outputTokens": 2647
+  },
+  "latencyMs": 8323,
+  "costUsd": 0.00709
+}

@@ -1,0 +1,527 @@
+{
+  "keyParts": ["434da6fd44a9f5c35147abfcb4a5493cc18f8168360edc36d3204a7484b06a49"],
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "extract.v2",
+  "data": {
+    "docType": "RR",
+    "vendorName": {
+      "v": "GREENVALE SNACKS LLC",
+      "c": 1,
+      "p": 1,
+      "b": [204, 66, 213, 227]
+    },
+    "docNumber": {
+      "v": "RCV-506747",
+      "c": 1,
+      "p": 1,
+      "b": [130, 227, 138, 308]
+    },
+    "poNumber": {
+      "v": "HP-PO-107689",
+      "c": 1,
+      "p": 1,
+      "b": [120, 654, 127, 748]
+    },
+    "date": {
+      "v": "2026-08-17",
+      "c": 1,
+      "p": 1,
+      "b": [146, 227, 154, 314]
+    },
+    "dueDate": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "lines": [
+      {
+        "sku": {
+          "v": "GRNV15032",
+          "c": 1,
+          "p": 1,
+          "b": [289, 211, 296, 281]
+        },
+        "description": {
+          "v": "Greenvale Lightly Salted Popcorn, 4.4 oz",
+          "c": 1,
+          "p": 1,
+          "b": [280, 326, 290, 620]
+        },
+        "qty": {
+          "v": 16,
+          "c": 1,
+          "p": 1,
+          "b": [293, 124, 300, 137]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [293, 154, 300, 170]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "GRNV15058",
+          "c": 1,
+          "p": 1,
+          "b": [304, 211, 311, 281]
+        },
+        "description": {
+          "v": "Greenvale Salt & Vinegar Kettle Chips, 5 oz",
+          "c": 1,
+          "p": 1,
+          "b": [295, 326, 305, 644]
+        },
+        "qty": {
+          "v": 4,
+          "c": 1,
+          "p": 1,
+          "b": [308, 134, 314, 141]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [308, 153, 314, 170]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "GRNV15147",
+          "c": 1,
+          "p": 1,
+          "b": [319, 212, 327, 281]
+        },
+        "description": {
+          "v": "Greenvale Sea Salt Kettle Chips, 8 oz",
+          "c": 1,
+          "p": 1,
+          "b": [310, 326, 319, 599]
+        },
+        "qty": {
+          "v": 17,
+          "c": 1,
+          "p": 1,
+          "b": [322, 127, 330, 137]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [322, 154, 329, 170]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "GRNV15232",
+          "c": 1,
+          "p": 1,
+          "b": [334, 212, 341, 281]
+        },
+        "description": {
+          "v": "Greenvale Kettle Corn Popcorn, 10 oz",
+          "c": 1,
+          "p": 1,
+          "b": [325, 326, 336, 591]
+        },
+        "qty": {
+          "v": 20,
+          "c": 1,
+          "p": 1,
+          "b": [336, 128, 343, 142]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [336, 154, 343, 170]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "GRNV15250",
+          "c": 1,
+          "p": 1,
+          "b": [349, 213, 356, 281]
+        },
+        "description": {
+          "v": "Greenvale Jalapeno Kettle Chips, 5 oz",
+          "c": 1,
+          "p": 1,
+          "b": [340, 327, 351, 601]
+        },
+        "qty": {
+          "v": 32,
+          "c": 1,
+          "p": 1,
+          "b": [352, 128, 358, 142]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [352, 154, 359, 170]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "GRNV15447",
+          "c": 1,
+          "p": 1,
+          "b": [364, 212, 371, 281]
+        },
+        "description": {
+          "v": "Greenvale White Cheddar Popcorn, 10 oz",
+          "c": 1,
+          "p": 1,
+          "b": [356, 328, 365, 609]
+        },
+        "qty": {
+          "v": 12,
+          "c": 1,
+          "p": 1,
+          "b": [367, 128, 373, 141]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [367, 154, 374, 170]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "GRNV15456",
+          "c": 1,
+          "p": 1,
+          "b": [379, 213, 386, 281]
+        },
+        "description": {
+          "v": "Greenvale Sea Salt Kettle Chips, 5 oz",
+          "c": 1,
+          "p": 1,
+          "b": [371, 328, 381, 601]
+        },
+        "qty": {
+          "v": 46,
+          "c": 1,
+          "p": 1,
+          "b": [382, 129, 388, 141]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [382, 154, 389, 170]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "GRNV15520",
+          "c": 1,
+          "p": 1,
+          "b": [394, 213, 401, 281]
+        },
+        "description": {
+          "v": "Greenvale BBQ Kettle Chips, 8 oz",
+          "c": 1,
+          "p": 1,
+          "b": [387, 329, 396, 565]
+        },
+        "qty": {
+          "v": 41,
+          "c": 1,
+          "p": 1,
+          "b": [397, 129, 404, 141]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [397, 154, 404, 170]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "GRNV15560",
+          "c": 1,
+          "p": 1,
+          "b": [409, 213, 416, 281]
+        },
+        "description": {
+          "v": "Greenvale Jalapeno Kettle Chips, 8 oz",
+          "c": 1,
+          "p": 1,
+          "b": [401, 329, 411, 605]
+        },
+        "qty": {
+          "v": 12,
+          "c": 1,
+          "p": 1,
+          "b": [412, 130, 419, 141]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [412, 154, 419, 170]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "GRNV15655",
+          "c": 1,
+          "p": 1,
+          "b": [424, 213, 431, 281]
+        },
+        "description": {
+          "v": "Greenvale White Cheddar Popcorn, 4.4 oz",
+          "c": 1,
+          "p": 1,
+          "b": [416, 330, 426, 620]
+        },
+        "qty": {
+          "v": 38,
+          "c": 1,
+          "p": 1,
+          "b": [427, 133, 434, 142]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [427, 154, 434, 170]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "GRNV15686",
+          "c": 1,
+          "p": 1,
+          "b": [439, 213, 446, 281]
+        },
+        "description": {
+          "v": "Greenvale Kettle Corn Popcorn, 4.4 oz",
+          "c": 1,
+          "p": 1,
+          "b": [431, 331, 441, 606]
+        },
+        "qty": {
+          "v": 5,
+          "c": 1,
+          "p": 1,
+          "b": [442, 142, 448, 148]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [442, 154, 449, 170]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "GRNV15692",
+          "c": 1,
+          "p": 1,
+          "b": [454, 213, 461, 281]
+        },
+        "description": {
+          "v": "Greenvale Lightly Salted Popcorn, 10 oz",
+          "c": 1,
+          "p": 1,
+          "b": [446, 331, 455, 622]
+        },
+        "qty": {
+          "v": 58,
+          "c": 1,
+          "p": 1,
+          "b": [457, 133, 463, 142]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [457, 154, 464, 170]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      }
+    ],
+    "subtotal": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "tax": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "shipping": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "total": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    }
+  },
+  "usage": {
+    "inputTokens": 1575,
+    "outputTokens": 2159
+  },
+  "latencyMs": 5196,
+  "costUsd": 0.00587
+}
