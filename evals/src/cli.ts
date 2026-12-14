@@ -22,7 +22,6 @@ import {
   type ExtractionResult,
   type FuzzyStrategy,
 } from '@reconcile/extraction';
-import { GENERATOR_VERSION } from '@reconcile/generator';
 import {
   FileCacheStore,
   LlmClient,
@@ -243,7 +242,7 @@ if (stages.includes('large')) {
     {
       subset: LARGE.subset,
       sets: LARGE.sets,
-      generatorVersion: GENERATOR_VERSION,
+      generatorVersion: LARGE.generator,
       fuzzy: 'text',
     },
   );
