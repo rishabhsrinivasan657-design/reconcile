@@ -181,16 +181,17 @@ model MatchRun {
   @@unique([setId, version])
 }
 
+/// One ordered item with all its delivery and invoice lines (ADR-0017).
 model LineMatch {
-  id         String      @id @default(cuid())
-  matchRunId String
-  matchRun   MatchRun    @relation(fields: [matchRunId], references: [id])
-  poLineKey  String?
-  rrLineKey  String?
-  invLineKey String?
-  method     MatchMethod
-  confidence Decimal?    @db.Decimal(5, 4)
-  reasoning  String?
+  id          String      @id @default(cuid())
+  matchRunId  String
+  matchRun    MatchRun    @relation(fields: [matchRunId], references: [id])
+  poLineKey   String?
+  rrLineKeys  String[]    @default([])
+  invLineKeys String[]    @default([])
+  method      MatchMethod
+  confidence  Decimal?    @db.Decimal(5, 4)
+  reasoning   String?
 }
 
 model Exception {

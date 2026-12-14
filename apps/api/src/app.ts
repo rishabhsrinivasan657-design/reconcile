@@ -44,6 +44,8 @@ import {
   NotFound,
   problem,
   setsWithLatestRun,
+  docIdOf,
+  lineKeysOf,
 } from './views.ts';
 import { registerDemoGate, type DemoGate } from './demo-gate.ts';
 import { registerWorkRoutes } from './work-routes.ts';
@@ -326,17 +328,14 @@ export async function buildApp(deps: AppDeps) {
       const run = s.matchRuns[0];
       // A grouped near-miss PO (misread number) keeps its document in its own set: include
       // every document the latest match actually used.
-      const used = new Set(
-        (run?.lineMatch ?? []).flatMap((m) =>
-          [m.poLineKey, m.rrLineKey, m.invLineKey].filter(Boolean).map((k) => k!.split(':')[0]!),
-        ),
-      );
+      const used = new Set((run?.lineMatch ?? []).flatMap(lineKeysOf).map(docIdOf));
       const own = new Set(s.documents.map((d) => d.id));
       const extra = await db.document.findMany({
         where: { id: { in: [...used].filter((id) => !own.has(id)) } },
       });
       const docs = [...s.documents, ...extra];
       const lines = await linesOf(db, docs);
+      const at = (keys: string[]) => keys.flatMap((k) => lines.get(k) ?? []);
       const merged = await groupedInto(db, [s.id]);
       return {
         poNumber: s.poNumber,
@@ -355,12 +354,12 @@ export async function buildApp(deps: AppDeps) {
               matchedAt: run.createdAt.toISOString(),
               lineMatches: run.lineMatch.map((m) => ({
                 po: m.poLineKey,
-                rr: m.rrLineKey,
-                invoice: m.invLineKey,
+                rr: m.rrLineKeys,
+                invoice: m.invLineKeys,
                 lines: {
                   po: m.poLineKey ? (lines.get(m.poLineKey) ?? null) : null,
-                  rr: m.rrLineKey ? (lines.get(m.rrLineKey) ?? null) : null,
-                  invoice: m.invLineKey ? (lines.get(m.invLineKey) ?? null) : null,
+                  rr: at(m.rrLineKeys),
+                  invoice: at(m.invLineKeys),
                 },
                 method: m.method,
                 confidence: m.confidence?.toFixed(4) ?? null,
@@ -446,26 +445,22 @@ export async function buildApp(deps: AppDeps) {
       if (!e) throw new NotFound(`No exception ${req.params.id}`);
       const docIds = new Set(e.documentIds as string[]);
       const keys = new Set(e.lineKeys as string[]);
-      const matches = e.matchRun.lineMatch.filter((m) =>
-        [m.poLineKey, m.rrLineKey, m.invLineKey].some((k) => k && keys.has(k)),
-      );
-      for (const m of matches)
-        for (const k of [m.poLineKey, m.rrLineKey, m.invLineKey])
-          if (k) docIds.add(k.split(':')[0]!);
+      const matches = e.matchRun.lineMatch.filter((m) => lineKeysOf(m).some((k) => keys.has(k)));
+      for (const k of matches.flatMap(lineKeysOf)) docIds.add(docIdOf(k));
       const docs = await db.document.findMany({ where: { id: { in: [...docIds] } } });
       const lines = await linesOf(db, docs);
-      const at = (k: string | null) => (k ? (lines.get(k) ?? null) : null);
-      const paired = new Set(matches.flatMap((m) => [m.poLineKey, m.rrLineKey, m.invLineKey]));
+      const at = (ks: string[]) => ks.flatMap((k) => lines.get(k) ?? []);
+      const paired = new Set(matches.flatMap(lineKeysOf));
       const typeOf = new Map(docs.map((d) => [d.id, d.type]));
       // Involved lines no line match covers (e.g. an extra invoice line) still get a row.
       const loose = [...keys]
         .filter((k) => !paired.has(k))
         .map((k) => {
-          const t = typeOf.get(k.split(':')[0]!);
+          const t = typeOf.get(docIdOf(k));
           return {
-            po: t === 'PO' ? at(k) : null,
-            rr: t === 'RR' ? at(k) : null,
-            invoice: t === 'INVOICE' ? at(k) : null,
+            po: t === 'PO' ? (lines.get(k) ?? null) : null,
+            rr: t === 'RR' ? at([k]) : [],
+            invoice: t === 'INVOICE' ? at([k]) : [],
             method: null,
             reason: null,
           };
@@ -478,9 +473,9 @@ export async function buildApp(deps: AppDeps) {
         }),
         comparison: [
           ...matches.map((m) => ({
-            po: at(m.poLineKey),
-            rr: at(m.rrLineKey),
-            invoice: at(m.invLineKey),
+            po: m.poLineKey ? (lines.get(m.poLineKey) ?? null) : null,
+            rr: at(m.rrLineKeys),
+            invoice: at(m.invLineKeys),
             method: m.method,
             reason: m.reasoning,
           })),

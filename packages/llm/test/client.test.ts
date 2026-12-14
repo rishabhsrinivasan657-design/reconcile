@@ -103,6 +103,34 @@ describe('retry (AC-2)', () => {
     expect(fn).toHaveBeenCalledTimes(1);
   });
 
+  it("waits out Gemini's per-minute limit, which is worded like a used-up quota (M8)", async () => {
+    const clock = fakeClock();
+    const limited = (per: 'Minute' | 'Day') =>
+      Object.assign(
+        new Error(
+          '[429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. ' +
+            `Please retry in 27.68s. [{"quotaId":"GenerateRequestsPer${per}PerProjectPerModel-FreeTier"}]`,
+        ),
+        { status: 429 },
+      );
+    let calls = 0;
+    const ok = await withRetry(
+      async () => {
+        if (++calls === 1) throw limited('Minute');
+        return 'read';
+      },
+      { clock },
+    );
+    expect(ok).toBe('read');
+    expect(clock.slept).toEqual([27_680]);
+
+    const daily = vi.fn(async () => {
+      throw limited('Day');
+    });
+    await expect(withRetry(daily, { clock })).rejects.toThrow(/PerDay/);
+    expect(daily).toHaveBeenCalledTimes(1);
+  });
+
   it('does not retry a 400', async () => {
     const fn = vi.fn(async () => {
       throw Object.assign(new Error('bad request'), { status: 400 });

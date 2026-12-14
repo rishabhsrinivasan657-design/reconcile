@@ -6,8 +6,8 @@ import { Icon } from '@/components/Icon';
 import { ErrorState, SkeletonRows } from '@/components/States';
 import { Tag } from '@/components/Tag';
 import { Timeline } from '@/components/Timeline';
-import { api, unwrap, type SetDetail } from '@/lib/api';
-import { date, money, unitPrice } from '@/lib/format';
+import { api, unwrap, type Line, type SetDetail } from '@/lib/api';
+import { date, money, qtyTotal, unitPrice } from '@/lib/format';
 import {
   DOC_STATUS,
   EXCEPTION_STATUS,
@@ -168,6 +168,32 @@ function Problems({ d }: { d: SetDetail }) {
   );
 }
 
+/** "10", or "10" with "6 + 4" underneath, each part linking to its document (M8 AC-10). */
+function Qty({ lines }: { lines: Line[] }) {
+  if (lines.length === 0) return '—';
+  return (
+    <>
+      {qtyTotal(lines)}
+      {lines.length > 1 && (
+        <div className="faint small">
+          {lines.map((l, i) => (
+            <span key={`${l.docId}:${l.lineNo}`}>
+              {i > 0 && ' + '}
+              <Link
+                className="link-btn"
+                href={`/documents/${l.docId}`}
+                aria-label={`${l.qty} on ${l.docNumber ?? 'document'}, line ${l.lineNo}`}
+              >
+                {l.qty}
+              </Link>
+            </span>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
 function Lines({ d }: { d: SetDetail }) {
   const rows = d.match!.lineMatches;
   return (
@@ -201,7 +227,9 @@ function Lines({ d }: { d: SetDetail }) {
           </thead>
           <tbody>
             {rows.map((m, i) => {
-              const { po, rr, invoice } = m.lines;
+              const { po, rr, invoice: billed } = m.lines;
+              const [invoice] = billed;
+              const prices = [...new Set(billed.map((l) => unitPrice(l.unitPrice)))];
               const reason = pairingReason(m.reason);
               const method = reason?.ai
                 ? { label: 'AI', tone: 'accent' as const }
@@ -228,10 +256,14 @@ function Lines({ d }: { d: SetDetail }) {
                     {reason && m.method !== 'SKU' && <div className={s.reason}>{reason.text}</div>}
                   </td>
                   <td className="right">{po?.qty ?? '—'}</td>
-                  <td className="right">{rr?.qty ?? '—'}</td>
-                  <td className="right">{invoice?.qty ?? '—'}</td>
+                  <td className="right">
+                    <Qty lines={rr} />
+                  </td>
+                  <td className="right">
+                    <Qty lines={billed} />
+                  </td>
                   <td className="right">{unitPrice(po?.unitPrice)}</td>
-                  <td className="right">{unitPrice(invoice?.unitPrice)}</td>
+                  <td className="right">{prices.length ? prices.join(', ') : unitPrice(null)}</td>
                 </tr>
               );
             })}

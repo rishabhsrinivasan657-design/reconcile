@@ -78,3 +78,6 @@ export function when(iso: string, now = new Date()): string {
 }
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/** Units over several deliveries or invoice lines. */
+export const qtyTotal = (lines: readonly { qty: number }[]) => lines.reduce((n, l) => n + l.qty, 0);

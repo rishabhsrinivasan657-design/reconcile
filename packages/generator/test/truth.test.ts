@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lineImpacts } from '../src/truth.ts';
+import { itemImpacts, lineImpacts } from '../src/truth.ts';
 
 /** Every row of the M1 design §6.5 / PRD FR-09 table (M1 AC-13). */
 describe('lineImpacts: count each billed unit once', () => {
@@ -72,5 +72,28 @@ describe('lineImpacts: count each billed unit once', () => {
     ]);
     const total = impacts.reduce((s, i) => s + Number(i.amount), 0);
     expect(total.toFixed(2)).toBe('11.60');
+  });
+});
+
+/** M8 AC-4, AC-8 / ADR-0017: several invoice lines for one item. */
+describe('itemImpacts: the last billed units are the extra ones', () => {
+  it('worked example: 6 at $8, then 8 at $9, for 10 ordered and received = $36 + $4', () => {
+    const bills = [
+      { qty: 6, price: '8.00' },
+      { qty: 8, price: '9.00' },
+    ];
+    expect(itemImpacts(10, 10, bills, '8.00')).toEqual([
+      { type: 'QTY_BILLED_NOT_RECEIVED', amount: '36.00', informational: false },
+      { type: 'PRICE_VARIANCE', amount: '4.00', informational: false, bill: 1 },
+    ]);
+  });
+
+  it.each([
+    [10, 8, 10],
+    [10, 10, 13],
+    [10, 8, 8],
+  ])('ordered %i, received %i, billed %i: amounts add up to billed minus fair price', (o, r, b) => {
+    const total = lineImpacts(o, r, b, '5.00', '6.00').reduce((s, i) => s + Number(i.amount), 0);
+    expect(total).toBe(b * 6 - Math.min(b, r) * 5);
   });
 });

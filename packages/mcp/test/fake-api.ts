@@ -100,29 +100,32 @@ export const setDetail = {
     lineMatches: [
       {
         po: 'd1:1',
-        rr: null,
-        invoice: 'd2:1',
+        rr: [],
+        invoice: ['d2:1'],
         method: 'SKU',
         confidence: null,
         reason: null,
         lines: {
           po: line('Kettle Chips, 5 oz', 8, '28.57'),
-          rr: null,
-          invoice: line('Kettle Chips, 5 oz', 8, '32.35'),
+          rr: [],
+          invoice: [line('Kettle Chips, 5 oz', 8, '32.35')],
         },
       },
       {
         po: 'd1:2',
-        rr: null,
-        invoice: 'd2:2',
+        rr: ['d3:2', 'd4:1'],
+        invoice: ['d2:2'],
         method: 'FUZZY_LLM',
         confidence: '0.9500',
         reason:
           'AI: Chunky Nut Spread is the vendor name for Crunchy Almond Butter; same 12 oz size',
         lines: {
           po: line('Crunchy Almond Butter, 12 oz', 5, '5.00'),
-          rr: line('Crunchy Almond Butter, 12 oz', 5, null),
-          invoice: line('Chunky Nut Spread, Almond, 12 oz', 5, '5.00', null),
+          rr: [
+            line('Crunchy Almond Butter, 12 oz', 3, null),
+            line('Crunchy Almond Butter, 12 oz', 2, null),
+          ],
+          invoice: [line('Chunky Nut Spread, Almond, 12 oz', 5, '5.00', null)],
         },
       },
     ],

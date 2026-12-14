@@ -1527,12 +1527,16 @@
                                 "type": "string"
                               },
                               "rr": {
-                                "nullable": true,
-                                "type": "string"
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
                               },
                               "invoice": {
-                                "nullable": true,
-                                "type": "string"
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
                               },
                               "method": {
                                 "type": "string"
@@ -1598,102 +1602,106 @@
                                     "additionalProperties": false
                                   },
                                   "rr": {
-                                    "nullable": true,
-                                    "type": "object",
-                                    "properties": {
-                                      "docId": {
-                                        "type": "string"
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "docId": {
+                                          "type": "string"
+                                        },
+                                        "docNumber": {
+                                          "nullable": true,
+                                          "type": "string"
+                                        },
+                                        "lineNo": {
+                                          "type": "number"
+                                        },
+                                        "sku": {
+                                          "nullable": true,
+                                          "type": "string"
+                                        },
+                                        "description": {
+                                          "type": "string"
+                                        },
+                                        "qty": {
+                                          "type": "number"
+                                        },
+                                        "uom": {
+                                          "type": "string"
+                                        },
+                                        "unitPrice": {
+                                          "nullable": true,
+                                          "type": "string"
+                                        },
+                                        "lineTotal": {
+                                          "nullable": true,
+                                          "type": "string"
+                                        }
                                       },
-                                      "docNumber": {
-                                        "nullable": true,
-                                        "type": "string"
-                                      },
-                                      "lineNo": {
-                                        "type": "number"
-                                      },
-                                      "sku": {
-                                        "nullable": true,
-                                        "type": "string"
-                                      },
-                                      "description": {
-                                        "type": "string"
-                                      },
-                                      "qty": {
-                                        "type": "number"
-                                      },
-                                      "uom": {
-                                        "type": "string"
-                                      },
-                                      "unitPrice": {
-                                        "nullable": true,
-                                        "type": "string"
-                                      },
-                                      "lineTotal": {
-                                        "nullable": true,
-                                        "type": "string"
-                                      }
-                                    },
-                                    "required": [
-                                      "docId",
-                                      "docNumber",
-                                      "lineNo",
-                                      "sku",
-                                      "description",
-                                      "qty",
-                                      "uom",
-                                      "unitPrice",
-                                      "lineTotal"
-                                    ],
-                                    "additionalProperties": false
+                                      "required": [
+                                        "docId",
+                                        "docNumber",
+                                        "lineNo",
+                                        "sku",
+                                        "description",
+                                        "qty",
+                                        "uom",
+                                        "unitPrice",
+                                        "lineTotal"
+                                      ],
+                                      "additionalProperties": false
+                                    }
                                   },
                                   "invoice": {
-                                    "nullable": true,
-                                    "type": "object",
-                                    "properties": {
-                                      "docId": {
-                                        "type": "string"
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "docId": {
+                                          "type": "string"
+                                        },
+                                        "docNumber": {
+                                          "nullable": true,
+                                          "type": "string"
+                                        },
+                                        "lineNo": {
+                                          "type": "number"
+                                        },
+                                        "sku": {
+                                          "nullable": true,
+                                          "type": "string"
+                                        },
+                                        "description": {
+                                          "type": "string"
+                                        },
+                                        "qty": {
+                                          "type": "number"
+                                        },
+                                        "uom": {
+                                          "type": "string"
+                                        },
+                                        "unitPrice": {
+                                          "nullable": true,
+                                          "type": "string"
+                                        },
+                                        "lineTotal": {
+                                          "nullable": true,
+                                          "type": "string"
+                                        }
                                       },
-                                      "docNumber": {
-                                        "nullable": true,
-                                        "type": "string"
-                                      },
-                                      "lineNo": {
-                                        "type": "number"
-                                      },
-                                      "sku": {
-                                        "nullable": true,
-                                        "type": "string"
-                                      },
-                                      "description": {
-                                        "type": "string"
-                                      },
-                                      "qty": {
-                                        "type": "number"
-                                      },
-                                      "uom": {
-                                        "type": "string"
-                                      },
-                                      "unitPrice": {
-                                        "nullable": true,
-                                        "type": "string"
-                                      },
-                                      "lineTotal": {
-                                        "nullable": true,
-                                        "type": "string"
-                                      }
-                                    },
-                                    "required": [
-                                      "docId",
-                                      "docNumber",
-                                      "lineNo",
-                                      "sku",
-                                      "description",
-                                      "qty",
-                                      "uom",
-                                      "unitPrice",
-                                      "lineTotal"
-                                    ],
-                                    "additionalProperties": false
+                                      "required": [
+                                        "docId",
+                                        "docNumber",
+                                        "lineNo",
+                                        "sku",
+                                        "description",
+                                        "qty",
+                                        "uom",
+                                        "unitPrice",
+                                        "lineTotal"
+                                      ],
+                                      "additionalProperties": false
+                                    }
                                   }
                                 },
                                 "required": [
@@ -2531,102 +2539,108 @@
                             "additionalProperties": false
                           },
                           "rr": {
-                            "nullable": true,
-                            "type": "object",
-                            "properties": {
-                              "docId": {
-                                "type": "string"
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "docId": {
+                                  "type": "string"
+                                },
+                                "docNumber": {
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                "lineNo": {
+                                  "type": "number"
+                                },
+                                "sku": {
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "qty": {
+                                  "type": "number"
+                                },
+                                "uom": {
+                                  "type": "string"
+                                },
+                                "unitPrice": {
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                "lineTotal": {
+                                  "nullable": true,
+                                  "type": "string"
+                                }
                               },
-                              "docNumber": {
-                                "nullable": true,
-                                "type": "string"
-                              },
-                              "lineNo": {
-                                "type": "number"
-                              },
-                              "sku": {
-                                "nullable": true,
-                                "type": "string"
-                              },
-                              "description": {
-                                "type": "string"
-                              },
-                              "qty": {
-                                "type": "number"
-                              },
-                              "uom": {
-                                "type": "string"
-                              },
-                              "unitPrice": {
-                                "nullable": true,
-                                "type": "string"
-                              },
-                              "lineTotal": {
-                                "nullable": true,
-                                "type": "string"
-                              }
+                              "required": [
+                                "docId",
+                                "docNumber",
+                                "lineNo",
+                                "sku",
+                                "description",
+                                "qty",
+                                "uom",
+                                "unitPrice",
+                                "lineTotal"
+                              ],
+                              "additionalProperties": false
                             },
-                            "required": [
-                              "docId",
-                              "docNumber",
-                              "lineNo",
-                              "sku",
-                              "description",
-                              "qty",
-                              "uom",
-                              "unitPrice",
-                              "lineTotal"
-                            ],
-                            "additionalProperties": false
+                            "description": "Every delivery of the item"
                           },
                           "invoice": {
-                            "nullable": true,
-                            "type": "object",
-                            "properties": {
-                              "docId": {
-                                "type": "string"
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "docId": {
+                                  "type": "string"
+                                },
+                                "docNumber": {
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                "lineNo": {
+                                  "type": "number"
+                                },
+                                "sku": {
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                },
+                                "qty": {
+                                  "type": "number"
+                                },
+                                "uom": {
+                                  "type": "string"
+                                },
+                                "unitPrice": {
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                "lineTotal": {
+                                  "nullable": true,
+                                  "type": "string"
+                                }
                               },
-                              "docNumber": {
-                                "nullable": true,
-                                "type": "string"
-                              },
-                              "lineNo": {
-                                "type": "number"
-                              },
-                              "sku": {
-                                "nullable": true,
-                                "type": "string"
-                              },
-                              "description": {
-                                "type": "string"
-                              },
-                              "qty": {
-                                "type": "number"
-                              },
-                              "uom": {
-                                "type": "string"
-                              },
-                              "unitPrice": {
-                                "nullable": true,
-                                "type": "string"
-                              },
-                              "lineTotal": {
-                                "nullable": true,
-                                "type": "string"
-                              }
+                              "required": [
+                                "docId",
+                                "docNumber",
+                                "lineNo",
+                                "sku",
+                                "description",
+                                "qty",
+                                "uom",
+                                "unitPrice",
+                                "lineTotal"
+                              ],
+                              "additionalProperties": false
                             },
-                            "required": [
-                              "docId",
-                              "docNumber",
-                              "lineNo",
-                              "sku",
-                              "description",
-                              "qty",
-                              "uom",
-                              "unitPrice",
-                              "lineTotal"
-                            ],
-                            "additionalProperties": false
+                            "description": "Every invoice line for the item, earliest first"
                           },
                           "method": {
                             "nullable": true,
@@ -3075,7 +3089,7 @@
                       },
                       "receivedOn": {
                         "nullable": true,
-                        "description": "The receiving report's date (YYYY-MM-DD)",
+                        "description": "The date of the latest delivery (YYYY-MM-DD)",
                         "type": "string"
                       },
                       "sku": {
@@ -3093,7 +3107,15 @@
                         "type": "number"
                       },
                       "received": {
-                        "type": "number"
+                        "type": "number",
+                        "description": "Total over all deliveries"
+                      },
+                      "deliveries": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "description": "Quantity of each delivery"
                       },
                       "billed": {
                         "nullable": true,
@@ -3135,6 +3157,7 @@
                       "uom",
                       "ordered",
                       "received",
+                      "deliveries",
                       "billed",
                       "unitPrice",
                       "amount",
