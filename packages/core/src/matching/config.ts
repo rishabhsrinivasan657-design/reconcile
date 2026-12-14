@@ -8,6 +8,11 @@ export const MatchConfig = z.object({
   priceTolerance: z.object({ abs: z.string(), pct: z.string() }),
   /** Same vendor + same total within this many days counts as a duplicate invoice. */
   duplicateWindowDays: z.int().min(0),
+  /**
+   * A second invoice with the same total for the same order is a split bill, not a duplicate, when
+   * at least this share of its units was received and not billed yet (M8 AC-4).
+   */
+  splitBillShare: z.number().min(0).max(1),
   /** Minimum fuzzy score (0-1) to accept a description-only pairing. */
   fuzzyThreshold: z.number().min(0).max(1),
 });
@@ -17,6 +22,7 @@ export const DEFAULT_MATCH_CONFIG: MatchConfig = {
   qtyTolerance: { abs: 0, pct: 0 },
   priceTolerance: { abs: '0.01', pct: '0.005' },
   duplicateWindowDays: 45,
+  splitBillShare: 0.5,
   fuzzyThreshold: 0.75,
 };
 

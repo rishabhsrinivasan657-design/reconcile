@@ -1,6 +1,13 @@
 import { z } from 'zod';
 import { Cents, UnitPrice } from './money.ts';
-import { DocRole, DocType, ExceptionType, LineKey, PlantedErrorType } from './enums.ts';
+import {
+  DocRole,
+  DocType,
+  ExceptionType,
+  LineKey,
+  PlantedErrorType,
+  SituationType,
+} from './enums.ts';
 
 /** Where a value was drawn: page (1-based) and a box normalized to [0,1], origin top-left. */
 export const FieldLocation = z.object({
@@ -69,10 +76,16 @@ export const TruthDocument = z
   });
 export type TruthDocument = z.infer<typeof TruthDocument>;
 
-/** One logical line across documents. A side is absent when that document lacks the line. */
+/** Answer keys written before M8 hold one key per side; read them as a list of one (or none). */
+const LineKeys = z.preprocess(
+  (v) => (v === undefined ? [] : typeof v === 'string' ? [v] : v),
+  z.array(LineKey),
+);
+
+/** One ordered item: its PO line, and every delivery and invoice line for it (ADR-0017). */
 export const TruthLineMatch = z
-  .object({ po: LineKey.optional(), rr: LineKey.optional(), inv: LineKey.optional() })
-  .refine((m) => [m.po, m.rr, m.inv].filter(Boolean).length >= 1, 'empty line match');
+  .object({ po: LineKey.optional(), rr: LineKeys, inv: LineKeys })
+  .refine((m) => Boolean(m.po) || m.rr.length + m.inv.length > 0, 'empty line match');
 export type TruthLineMatch = z.infer<typeof TruthLineMatch>;
 
 export const TruthException = z.object({
@@ -86,7 +99,7 @@ export const TruthException = z.object({
 export type TruthException = z.infer<typeof TruthException>;
 
 export const PlantedError = z.object({
-  type: PlantedErrorType,
+  type: z.union([PlantedErrorType, SituationType]),
   lineKeys: z.array(LineKey),
   details: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])),
 });
@@ -94,14 +107,14 @@ export type PlantedError = z.infer<typeof PlantedError>;
 
 /** The answer key written next to every generated document set (ADR-0008). */
 export const GroundTruth = z.object({
-  schemaVersion: z.literal(1),
+  schemaVersion: z.union([z.literal(1), z.literal(2)]),
   setId: z.string().regex(/^S\d{4}$/),
   seed: z.int(),
   generatorVersion: z.string(),
   poNumber: z.string(),
   vendorCode: z.string(),
   documents: z.array(TruthDocument).min(1),
-  /** Lines of the PO, RR, and primary invoice (`inv-1`). Duplicates are flagged, not matched. */
+  /** Lines of the PO, its receiving reports, and its invoices. Duplicates are flagged, not matched. */
   lineMatches: z.array(TruthLineMatch),
   exceptions: z.array(TruthException),
   planted: z.array(PlantedError),

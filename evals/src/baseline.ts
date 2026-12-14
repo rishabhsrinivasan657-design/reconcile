@@ -6,7 +6,8 @@ export const BASELINE_PATH = path.join(evalsDir, 'baseline.json');
 /** FR-17: fail when any gated metric drops by more than this many points. */
 export const MAX_DROP = 2.0;
 
-export type Stage = 'match' | 'extract' | 'e2e';
+export const STAGES = ['match', 'extract', 'e2e', 'large'] as const;
+export type Stage = (typeof STAGES)[number];
 
 export const METRIC_LABELS: Record<string, string> = {
   groupingAccuracy: 'grouping accuracy',
@@ -63,7 +64,7 @@ export function writeStageBaseline(b: StageBaseline, file = BASELINE_PATH): void
   const all = readBaseline(file);
   all[b.stage] = b;
   const ordered: BaselineFile = {};
-  for (const s of ['match', 'extract', 'e2e'] as const) if (all[s]) ordered[s] = all[s];
+  for (const s of STAGES) if (all[s]) ordered[s] = all[s];
   fs.writeFileSync(file, JSON.stringify(ordered, null, 2) + '\n');
 }
 

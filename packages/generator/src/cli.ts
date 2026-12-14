@@ -1,15 +1,22 @@
 /**
  * pnpm generate [--seed 42] [--sets 100] [--out evals/golden] [--config rates.json] [--scan-rate 0.2]
- * pnpm generate:ci   (seed 42, pool of 200 sets -> pick the 20-set CI subset -> evals/golden-ci)
+ * pnpm generate:ci   (seed 42 -> evals/golden-ci: 20 sets picked from a pool of 200 with the default
+ *                     rates, plus 20 picked from a second pool with the tougher M8 mix)
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { parseArgs } from 'node:util';
-import { PlantedErrorType, type GroundTruth } from '@reconcile/core';
+import { PlantedErrorType, SituationType, type GroundTruth } from '@reconcile/core';
 import { buildCatalog } from './catalog/index.ts';
-import { CI_SUBSET_SIZE, selectCiSubset, uncovered } from './ci-subset.ts';
-import { resolveRates } from './config.ts';
+import {
+  challengeGoals,
+  CI_CHALLENGE_SIZE,
+  CI_SUBSET_SIZE,
+  selectCiSubset,
+  uncovered,
+} from './ci-subset.ts';
+import { CHALLENGE_RATES, resolveRates } from './config.ts';
 import { generateSet, GENERATOR_VERSION, writeSet, type GeneratedSet } from './generate.ts';
 
 const { values } = parseArgs({
@@ -59,6 +66,9 @@ for (let i = 0; i < count; i++) {
   if (!values.quiet && (i + 1) % 10 === 0) process.stdout.write(`  generated ${i + 1}/${count}\r`);
 }
 
+/** The tougher CI sets come from a separate pool, after the original one. */
+const CHALLENGE_POOL = 120;
+
 let keep = generated;
 let subset: string[] | undefined;
 if (values.ci) {
@@ -66,11 +76,27 @@ if (values.ci) {
     generated.map((g) => g.truth),
     CI_SUBSET_SIZE,
   );
-  keep = generated.filter((g) => subset!.includes(g.truth.setId));
-  const gaps = uncovered(
-    generated.map((g) => g.truth),
-    subset,
+  const challenge: GeneratedSet[] = [];
+  for (let i = count; i < count + CHALLENGE_POOL; i++)
+    challenge.push(await generateSet(catalog, CHALLENGE_RATES, seed, i));
+  const tougher = selectCiSubset(
+    challenge.map((g) => g.truth),
+    CI_CHALLENGE_SIZE,
+    challengeGoals(),
   );
+  subset = [...subset, ...tougher].sort();
+  keep = [...generated, ...challenge].filter((g) => subset!.includes(g.truth.setId));
+  const gaps = [
+    ...uncovered(
+      generated.map((g) => g.truth),
+      subset,
+    ),
+    ...uncovered(
+      challenge.map((g) => g.truth),
+      tougher,
+      challengeGoals(),
+    ),
+  ];
   if (gaps.length > 0) console.warn(`\nCI subset coverage gaps: ${gaps.join(', ')}`);
 }
 
@@ -80,9 +106,10 @@ const truths: GroundTruth[] = keep.map((g) => g.truth);
 const manifest = {
   generatorVersion: GENERATOR_VERSION,
   seed,
-  setsGenerated: count,
+  setsGenerated: count + (values.ci ? CHALLENGE_POOL : 0),
   setsWritten: keep.length,
   rates,
+  ...(values.ci ? { challengeRates: CHALLENGE_RATES } : {}),
   ...(subset ? { ciSubset: subset } : {}),
 };
 await fs.writeFile(path.join(outDir, 'generation.json'), JSON.stringify(manifest, null, 2) + '\n');
@@ -94,7 +121,9 @@ if (subset) {
 }
 
 // ---- summary (AC-12) ------------------------------------------------------------------
-const planted = new Map<string, number>(PlantedErrorType.options.map((t) => [t, 0]));
+const planted = new Map<string, number>(
+  [...PlantedErrorType.options, ...SituationType.options].map((t) => [t, 0]),
+);
 const exceptions = new Map<string, number>();
 for (const t of truths) {
   for (const p of t.planted) planted.set(p.type, (planted.get(p.type) ?? 0) + 1);

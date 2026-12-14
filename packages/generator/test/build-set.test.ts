@@ -3,6 +3,7 @@ import {
   PlantedErrorType,
   toCents,
   type PlantedErrorType as Planted,
+  type SituationType,
 } from '@reconcile/core';
 import { describe, expect, it } from 'vitest';
 import { buildSet, vendorProductName, vendorWordOrder } from '../src/build-set.ts';
@@ -19,7 +20,7 @@ const sets = (rates = resolveRates(), n = 100, seed = 42) =>
   Array.from({ length: n }, (_, i) => buildSet(catalog, rates, seed, i));
 
 /** Which exception each planted error must produce (design §6.5). */
-const EXPECTED: Partial<Record<Planted, string>> = {
+const EXPECTED: Partial<Record<Planted | SituationType, string>> = {
   short_ship_billed_full: 'SHORT_SHIP',
   short_ship_billed_correctly: 'SHORT_SHIP',
   over_ship: 'OVER_SHIP',

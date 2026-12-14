@@ -1,6 +1,6 @@
 # ADR-0017: Add up quantities per ordered item, and treat the last billed units as the extra ones
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-14)
 - **Date:** 2026-12-14
 - **Requirements:** FR-07, FR-09 · M8 AC-4 to AC-8 · changes PRD assumption A6
 

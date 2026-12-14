@@ -26,7 +26,14 @@ Also:
   pipeline-equals-eval test, extended to the new sets).
 
 ## Scoreboard
-"Before" scores are recorded before any fix, then compared with the final ones here.
+The large test (600 sets, 771 expected problems), before and after the fixes:
+
+| | Before (2026-12-14) | After |
+|---|---|---|
+| Found | 657 | |
+| Missed | 114 | |
+| False alarms | 505 | |
+| Line pairs found | 84.1% | |
 
 ## Demo steps
 1. `pnpm eval --stage large` shows found, missed, and false alarms.

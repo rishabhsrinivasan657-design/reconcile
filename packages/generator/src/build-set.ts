@@ -9,8 +9,9 @@ import type { Catalog, CatalogItem, VendorProfile } from './catalog/index.ts';
 import { LINE_ERRORS, NEEDS_COMPLETE_SET, type Rates } from './config.ts';
 import { addDays, EPOCH } from './dates.ts';
 import { PRICE_TOLERANCE } from './truth.ts';
-import type { DocSpec, LineLink, LineSpec, SetSpec } from './model.ts';
+import type { DocSpec, LineLink, LineSpec, Role, SetSpec } from './model.ts';
 import { Rng } from './rng.ts';
+import { originalOf, situationOf, type Situation } from './situations.ts';
 
 /** Per-PO-line state that planted errors mutate before documents are derived. */
 interface WorkLine {
@@ -23,6 +24,13 @@ interface WorkLine {
   rrDescription: string;
   invDescription: string;
   invSkuOmitted: boolean;
+}
+
+/** A work line's share of one receiving report or invoice. */
+interface Part {
+  wi: number;
+  qty: number;
+  price?: string;
 }
 
 const CARRIERS = ['XPO Logistics', 'Old Dominion', 'Estes Express', 'R+L Carriers', 'Saia LTL'];
@@ -120,8 +128,107 @@ function invoiceNumber(rng: Rng, vendor: VendorProfile): string {
   return `${vendor.invoicePrefix}${n}`;
 }
 
+/** A price clearly outside the tolerance, up or down. */
+function wrongPrice(rng: Rng, price: string): string {
+  const po = new Decimal(price);
+  const sign = rng.chance(0.75) ? 1 : -1;
+  const changed = new Decimal(toCents(po.times(1 + sign * rng.range(0.02, 0.15))));
+  const minDiff = Decimal.max('0.01', po.times('0.005'));
+  return toCents(
+    changed.minus(po).abs().lessThanOrEqualTo(minDiff) ? po.plus(minDiff.times(2)) : changed,
+  );
+}
+
+/** Set the quantities and price of the situation's own line (M8 AC-9). */
+function plantSituation(
+  rng: Rng,
+  situation: Situation | undefined,
+  work: WorkLine[],
+  special: number | undefined,
+): PlantedError['details'] {
+  if (!situation) return {};
+  if (situation.variant === 'equal_halves') {
+    for (const w of work) w.ordered = w.received = w.billed = w.ordered + (w.ordered % 2);
+    return {};
+  }
+  if (special === undefined) return {};
+  const w = work[special]!;
+  w.ordered = w.received = w.billed = Math.max(4, w.ordered); // enough units to split
+  const o = w.ordered;
+  const few = rng.int(1, Math.max(1, Math.floor(o * 0.3)));
+  switch (situation.variant) {
+    case 'overbilled':
+    case 'overbilled_and_price':
+      w.billed = o + few;
+      break;
+    case 'short':
+      w.received = o - few;
+      if (rng.chance(0.3)) w.billed = w.received; // the harmless kind of short
+      break;
+    case 'short_and_price':
+      w.received = o - few;
+      break;
+    case 'over_and_price':
+      w.received = w.billed = o + few;
+      break;
+  }
+  if (situation.type === 'two_problems') w.invPrice = wrongPrice(rng, w.poPrice);
+  // Repeated lines without item codes can only be recognized by their wording.
+  if (situation.type === 'repeated_line' && rng.chance(0.3)) w.invSkuOmitted = true;
+  return { ordered: o, received: w.received, billed: w.billed };
+}
+
+/** Divide the quantities over receiving reports and invoices. Usually there's one of each. */
+function splitParts(
+  rng: Rng,
+  situation: Situation | undefined,
+  work: readonly WorkLine[],
+  special: number | undefined,
+): { deliveries: Part[][]; bills: Part[][]; details: PlantedError['details'] } {
+  const details: PlantedError['details'] = {};
+  const received = work.map((w, wi): Part => ({ wi, qty: w.received }));
+  const billed = work.map((w, wi): Part => ({ wi, qty: w.billed }));
+  // The situation's line is on both halves; the others may fall entirely on one.
+  const split = (parts: Part[]): Part[][] => {
+    const cut = parts.map((p) => (p.wi === special ? rng.int(1, p.qty - 1) : rng.int(0, p.qty)));
+    return [
+      parts.map((p, i) => ({ ...p, qty: cut[i]! })).filter((p) => p.qty > 0),
+      parts.map((p, i) => ({ ...p, qty: p.qty - cut[i]! })).filter((p) => p.qty > 0),
+    ];
+  };
+  if (situation?.variant === 'equal_halves') {
+    const half = billed.map((p) => ({ ...p, qty: p.qty / 2 }));
+    return { deliveries: [received], bills: [half, half], details };
+  }
+  if (situation?.type === 'split_invoice') {
+    const bills = split(billed);
+    if (situation.variant === 'overbilled' && rng.chance(0.4)) {
+      // The later invoice also charges a different price: whose units are extra now matters.
+      const later = bills[1]!.find((p) => p.wi === special)!;
+      later.price = wrongPrice(rng, work[special!]!.poPrice);
+      details.secondPrice = later.price;
+    }
+    return { deliveries: [received], bills, details };
+  }
+  if (situation?.type === 'split_delivery')
+    return { deliveries: split(received), bills: [billed], details };
+  if (situation?.type === 'repeated_line') {
+    const side = situation.variant === 'delivery' ? received : billed;
+    const part = side.find((p) => p.wi === special)!;
+    const again = rng.int(1, part.qty - 1);
+    part.qty -= again;
+    side.push({ wi: special!, qty: again });
+  }
+  return { deliveries: [received], bills: [billed], details };
+}
+
 export function buildSet(catalog: Catalog, rates: Rates, seed: number, index: number): SetSpec {
-  const rng = new Rng(seed).fork(`set:${index}`);
+  const situation = situationOf(rates, seed, index);
+  // A repeat order has the same goods as its original; both stay free of errors so that the only
+  // thing to decide is whether the second invoice is a duplicate.
+  const source = originalOf(rates, seed, index);
+  const inRepeat = source !== index || situationOf(rates, seed, index + 1)?.type === 'repeat_order';
+  const rng = new Rng(seed).fork(`set:${source}`);
   const setId = setIdFor(index);
   const vendor = rng.pick(catalog.vendors);
   const vendorItems = catalog.items.filter((i) => i.vendorCode === vendor.code);
@@ -145,10 +252,22 @@ export function buildSet(catalog: Catalog, rates: Rates, seed: number, index: nu
 
   // ---- plant errors -------------------------------------------------------------------
   const planted: PlantedError[] = [];
-  const chosen = chooseErrors(rng.fork('errors'), rates);
+  const plain = inRepeat || situation?.variant === 'equal_halves';
+  const chosen = plain
+    ? []
+    : chooseErrors(rng.fork('errors'), rates).filter(
+        // These would hide or confuse the situation.
+        (t) => !situation || (t !== 'missing_document' && t !== 'duplicate_invoice'),
+      );
   const plantRng = rng.fork('plant');
   const freeLines = plantRng.shuffle(work.map((_, i) => i));
   const plantedLineIndex: number[] = []; // work-line index of each line-level planted error
+
+  // The situation gets a line of its own, taken from the end the errors below don't reach first.
+  const sitRng = rng.fork('situation');
+  const active = inRepeat && situation?.type !== 'repeat_order' ? undefined : situation;
+  const special = active && active.type !== 'repeat_order' ? freeLines.shift()! : undefined;
+  const situationDetails = plantSituation(sitRng, active, work, special);
 
   for (const type of LINE_ERRORS) {
     if (!chosen.includes(type)) continue;
@@ -270,12 +389,22 @@ export function buildSet(catalog: Catalog, rates: Rates, seed: number, index: nu
     : undefined;
   const duplicate = chosen.includes('duplicate_invoice');
 
+  const { deliveries, bills, details: splitDetails } = splitParts(sitRng, active, work, special);
+
   // ---- header facts ------------------------------------------------------------------
   const hdr = rng.fork('header');
-  const poNumber = `HP-PO-${104000 + index * 17 + hdr.int(0, 16)}`;
-  const rrNumber = `RCV-${500000 + index * 31 + hdr.int(0, 30)}`;
-  const invNumber = invoiceNumber(hdr, vendor);
-  const poDate = addDays(EPOCH, hdr.int(0, 270));
+  const own = source === index ? hdr : new Rng(seed).fork(`set:${index}`).fork('header');
+  const numbers = (r: Rng) => ({
+    po: `HP-PO-${104000 + index * 17 + r.int(0, 16)}`,
+    rr: `RCV-${500000 + index * 31 + r.int(0, 30)}`,
+    inv: invoiceNumber(r, vendor),
+  });
+  const first = numbers(hdr);
+  const { po: poNumber, rr: rrNumber, inv: invNumber } = own === hdr ? first : numbers(own);
+  // Second documents draw from the situation's stream, so the original header draws don't move.
+  const secondInvNumber = invoiceNumber(sitRng, vendor);
+  // A repeat order comes 14 days after the one before it, well inside the duplicate window.
+  const poDate = addDays(EPOCH, hdr.int(0, 270) + 14 * (index - source));
   const rrDate = addDays(poDate, hdr.int(3, 14));
   const invDate = addDays(rrDate, hdr.int(-2, 4));
   const dupDate = addDays(invDate, hdr.int(7, 30));
@@ -295,62 +424,72 @@ export function buildSet(catalog: Catalog, rates: Rates, seed: number, index: nu
   }));
 
   // Warehouse systems list lines by SKU, not in PO order.
-  const rrOrder = work
-    .map((_, i) => i)
-    .sort((a, b) => work[a]!.item.sku.localeCompare(work[b]!.item.sku));
-  const rrLineOf = new Map(rrOrder.map((wi, pos) => [wi, pos + 1]));
-  const rrLines: LineSpec[] = rrOrder.map((wi, pos) => {
-    const w = work[wi]!;
-    return {
-      lineNo: pos + 1,
-      sku: w.item.sku,
-      description: w.rrDescription,
-      qty: w.received,
-      uom: w.item.uom,
-    };
-  });
+  const keyOf = { rr: new Map<number, string[]>(), inv: new Map<number, string[]>() };
+  const addKey = (side: 'rr' | 'inv', wi: number, key: string) =>
+    keyOf[side].set(wi, [...(keyOf[side].get(wi) ?? []), key]);
+  const rrLinesOf = (role: Role, parts: readonly Part[]): LineSpec[] =>
+    [...parts]
+      .sort((a, b) => work[a.wi]!.item.sku.localeCompare(work[b.wi]!.item.sku))
+      .map(({ wi, qty }, pos) => {
+        const w = work[wi]!;
+        addKey('rr', wi, lineKey(role, pos + 1));
+        return {
+          lineNo: pos + 1,
+          sku: w.item.sku,
+          description: w.rrDescription,
+          qty,
+          uom: w.item.uom,
+        };
+      });
 
-  const invEntries: ({ kind: 'po'; wi: number } | { kind: 'extra' })[] = work.map((_, wi) => ({
-    kind: 'po',
-    wi,
-  }));
-  if (extra) invEntries.splice(extra.position, 0, { kind: 'extra' });
-  const invLineOf = new Map<number, number>();
   let extraInvLine: number | undefined;
-  const invLines: LineSpec[] = invEntries.map((e, pos) => {
-    const lineNo = pos + 1;
-    if (e.kind === 'extra') {
-      extraInvLine = lineNo;
-      const { item, qty } = extra!;
+  const invLinesOf = (role: Role, parts: readonly Part[]): LineSpec[] => {
+    const entries: (Part | 'extra')[] = [...parts];
+    if (extra && role === 'inv-1') entries.splice(extra.position, 0, 'extra');
+    return entries.map((e, pos) => {
+      const lineNo = pos + 1;
+      if (e === 'extra') {
+        extraInvLine = lineNo;
+        const { item, qty } = extra!;
+        return {
+          lineNo,
+          sku: item.sku,
+          description: item.description,
+          qty,
+          uom: item.uom,
+          unitPrice: item.unitPrice,
+          lineTotal: toCents(new Decimal(item.unitPrice).times(qty)),
+        };
+      }
+      const w = work[e.wi]!;
+      const price = e.price ?? w.invPrice;
+      addKey('inv', e.wi, lineKey(role, lineNo));
       return {
         lineNo,
-        sku: item.sku,
-        description: item.description,
-        qty,
-        uom: item.uom,
-        unitPrice: item.unitPrice,
-        lineTotal: toCents(new Decimal(item.unitPrice).times(qty)),
+        ...(w.invSkuOmitted ? {} : { sku: w.item.sku }),
+        description: w.invDescription,
+        qty: e.qty,
+        uom: w.item.uom,
+        unitPrice: price,
+        lineTotal: toCents(new Decimal(price).times(e.qty)),
       };
-    }
-    const w = work[e.wi]!;
-    invLineOf.set(e.wi, lineNo);
-    return {
-      lineNo,
-      ...(w.invSkuOmitted ? {} : { sku: w.item.sku }),
-      description: w.invDescription,
-      qty: w.billed,
-      uom: w.item.uom,
-      unitPrice: w.invPrice,
-      lineTotal: toCents(new Decimal(w.invPrice).times(w.billed)),
-    };
-  });
+    });
+  };
+  const rrLines = rrLinesOf('rr', deliveries[0]!);
+  const rr2Lines = deliveries[1] ? rrLinesOf('rr-2', deliveries[1]) : undefined;
+  const invLines = invLinesOf('inv-1', bills[0]!);
+  const splitLines = bills[1] ? invLinesOf('inv-2', bills[1]) : undefined;
 
   const sum = (lines: LineSpec[]) =>
     toCents(lines.reduce((s, l) => s.plus(l.lineTotal ?? 0), new Decimal(0)));
   const poSubtotal = sum(poLines);
-  const invSubtotal = sum(invLines);
-  const tax = toCents(new Decimal(invSubtotal).times(vendor.taxRate));
-  const invTotal = toCents(new Decimal(invSubtotal).plus(tax).plus(vendor.shippingFee));
+  const totalsOf = (lines: LineSpec[]) => {
+    const subtotal = sum(lines);
+    const tax = toCents(new Decimal(subtotal).times(vendor.taxRate));
+    const total = toCents(new Decimal(subtotal).plus(tax).plus(vendor.shippingFee));
+    return { subtotal, tax, total };
+  };
+  const { subtotal: invSubtotal, tax, total: invTotal } = totalsOf(invLines);
   const taxPct = new Decimal(vendor.taxRate).times(100).toDecimalPlaces(2).toString();
 
   const po: DocSpec = {
@@ -428,6 +567,25 @@ export function buildSet(catalog: Catalog, rates: Rates, seed: number, index: nu
     date: invDate,
     dueDate: addDays(invDate, vendor.termsDays),
   };
+  const secondDate = addDays(invDate, sitRng.int(5, 30));
+  const secondRr: DocSpec | undefined = rr2Lines && {
+    ...rr,
+    role: 'rr-2',
+    docNumber: `RCV-${900000 + index}`,
+    date: addDays(rrDate, sitRng.int(2, 10)),
+    lines: rr2Lines,
+  };
+  const secondInv: DocSpec | undefined =
+    splitLines || active?.type === 'resent_new_number'
+      ? {
+          ...invoiceBase,
+          role: 'inv-2',
+          docNumber: secondInvNumber,
+          date: secondDate,
+          dueDate: addDays(secondDate, vendor.termsDays),
+          ...(splitLines ? { lines: splitLines, ...totalsOf(splitLines) } : {}),
+        }
+      : undefined;
   const inv2: DocSpec | undefined = duplicate
     ? {
         ...invoiceBase,
@@ -440,17 +598,13 @@ export function buildSet(catalog: Catalog, rates: Rates, seed: number, index: nu
 
   // ---- line links and planted-error keys -------------------------------------------
   const links: LineLink[] = work.map((_, wi) => ({
-    po: wi + 1,
-    rr: rrLineOf.get(wi)!,
-    inv: invLineOf.get(wi)!,
+    po: lineKey('po', wi + 1),
+    rr: keyOf.rr.get(wi) ?? [],
+    inv: keyOf.inv.get(wi) ?? [],
   }));
-  if (extraInvLine !== undefined) links.push({ inv: extraInvLine });
+  if (extraInvLine !== undefined) links.push({ rr: [], inv: [lineKey('inv-1', extraInvLine)] });
 
-  const keysFor = (link: LineLink) => [
-    ...(link.po !== undefined ? [lineKey('po', link.po)] : []),
-    ...(link.rr !== undefined ? [lineKey('rr', link.rr)] : []),
-    ...(link.inv !== undefined ? [lineKey('inv-1', link.inv)] : []),
-  ];
+  const keysFor = (link: LineLink) => [...(link.po ? [link.po] : []), ...link.rr, ...link.inv];
   plantedLineIndex.forEach((wi, p) => {
     planted[p]!.lineKeys = keysFor(links[wi]!);
   });
@@ -470,14 +624,29 @@ export function buildSet(catalog: Catalog, rates: Rates, seed: number, index: nu
       details: { invoiceNumber: invNumber },
     });
 
-  const docs = [po, rr, inv1, ...(inv2 ? [inv2] : [])].filter((d) => d.role !== missingRole);
-  const missingSide = missingRole === 'inv-1' ? 'inv' : missingRole;
+  if (active)
+    planted.push({
+      type: active.type,
+      lineKeys: special === undefined ? [] : keysFor(links[special]!),
+      details: {
+        variant: active.variant,
+        ...situationDetails,
+        ...splitDetails,
+        ...(active.type === 'repeat_order' ? { repeatOf: setIdFor(index - 1) } : {}),
+      },
+    });
+
+  const docs = [po, rr, secondRr, inv1, inv2, secondInv]
+    .filter((d) => d !== undefined)
+    .filter((d) => d.role !== missingRole);
+  const present = (k: string) => !missingRole || !k.startsWith(`${missingRole}:`);
   const presentLinks = links
-    .map((l) => (missingSide ? { ...l, [missingSide]: undefined } : l))
-    .map(
-      (l) => Object.fromEntries(Object.entries(l).filter(([, v]) => v !== undefined)) as LineLink,
-    )
-    .filter((l) => Object.keys(l).length > 0);
+    .map((l): LineLink => ({
+      ...(l.po && present(l.po) ? { po: l.po } : {}),
+      rr: l.rr.filter(present),
+      inv: l.inv.filter(present),
+    }))
+    .filter((l) => keysFor(l).length > 0);
 
   return {
     setId,
@@ -489,7 +658,7 @@ export function buildSet(catalog: Catalog, rates: Rates, seed: number, index: nu
     links: presentLinks,
     planted: planted.map((pe) => ({
       ...pe,
-      lineKeys: pe.lineKeys.filter((k) => !missingRole || !k.startsWith(`${missingRole}:`)),
+      lineKeys: pe.lineKeys.filter(present),
     })),
   };
 }

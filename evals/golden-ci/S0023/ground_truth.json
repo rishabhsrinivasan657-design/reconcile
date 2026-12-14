@@ -1,8 +1,8 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "setId": "S0023",
   "seed": 42,
-  "generatorVersion": "0.5.0",
+  "generatorVersion": "0.6.0",
   "poNumber": "HP-PO-104386",
   "vendorCode": "GRNV",
   "documents": [
@@ -1641,46 +1641,81 @@
   "lineMatches": [
     {
       "po": "po:1",
-      "rr": "rr:3",
-      "inv": "inv-1:1"
+      "rr": [
+        "rr:3"
+      ],
+      "inv": [
+        "inv-1:1"
+      ]
     },
     {
       "po": "po:2",
-      "rr": "rr:6",
-      "inv": "inv-1:2"
+      "rr": [
+        "rr:6"
+      ],
+      "inv": [
+        "inv-1:2"
+      ]
     },
     {
       "po": "po:3",
-      "rr": "rr:5",
-      "inv": "inv-1:4"
+      "rr": [
+        "rr:5"
+      ],
+      "inv": [
+        "inv-1:4"
+      ]
     },
     {
       "po": "po:4",
-      "rr": "rr:8",
-      "inv": "inv-1:5"
+      "rr": [
+        "rr:8"
+      ],
+      "inv": [
+        "inv-1:5"
+      ]
     },
     {
       "po": "po:5",
-      "rr": "rr:4",
-      "inv": "inv-1:6"
+      "rr": [
+        "rr:4"
+      ],
+      "inv": [
+        "inv-1:6"
+      ]
     },
     {
       "po": "po:6",
-      "rr": "rr:1",
-      "inv": "inv-1:7"
+      "rr": [
+        "rr:1"
+      ],
+      "inv": [
+        "inv-1:7"
+      ]
     },
     {
       "po": "po:7",
-      "rr": "rr:7",
-      "inv": "inv-1:8"
+      "rr": [
+        "rr:7"
+      ],
+      "inv": [
+        "inv-1:8"
+      ]
     },
     {
       "po": "po:8",
-      "rr": "rr:2",
-      "inv": "inv-1:9"
+      "rr": [
+        "rr:2"
+      ],
+      "inv": [
+        "inv-1:9"
+      ]
     },
     {
-      "inv": "inv-1:3"
+      "rr": [],
+      "inv": [
+        "inv-1:3"
+      ]
     }
   ],
   "exceptions": [

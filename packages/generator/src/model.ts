@@ -1,4 +1,4 @@
-import type { DocType, PlantedError } from '@reconcile/core';
+import type { DocType, LineKey, PlantedError } from '@reconcile/core';
 import type { DocStyle, VendorProfile } from './catalog/index.ts';
 
 /** One line as it appears on one document. */
@@ -14,7 +14,7 @@ export interface LineSpec {
   lineTotal?: string;
 }
 
-export type Role = 'po' | 'rr' | 'inv-1' | 'inv-2';
+export type Role = 'po' | 'rr' | 'rr-2' | 'inv-1' | 'inv-2';
 
 /** Everything needed to render one document and describe it in the answer key. */
 export interface DocSpec {
@@ -47,11 +47,14 @@ export interface DocSpec {
   note?: string;
 }
 
-/** Line numbers of the same logical line across documents (absent = not on that document). */
+/**
+ * One ordered item across the documents. Invoice lines are in billing order (invoice date, then
+ * line number). Duplicate invoices are not included.
+ */
 export interface LineLink {
-  po?: number;
-  rr?: number;
-  inv?: number;
+  po?: LineKey;
+  rr: LineKey[];
+  inv: LineKey[];
 }
 
 export interface SetSpec {

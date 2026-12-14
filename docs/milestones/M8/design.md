@@ -1,6 +1,6 @@
 # M8: A tougher test. Design
 
-- **Status:** Draft, waiting for approval
+- **Status:** Approved (2026-12-14)
 - **Builds:** AC-1 … AC-12 from [`requirements.md`](requirements.md)
 - **New decision record:** [ADR-0017](../../adr/0017-add-up-quantities-per-order-item.md) (add up
   quantities per ordered item)

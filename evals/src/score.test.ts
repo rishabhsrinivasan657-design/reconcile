@@ -1,4 +1,4 @@
-import type { LineRef, MatchResult } from '@reconcile/core';
+import type { LineMatch, LineRef, MatchResult } from '@reconcile/core';
 import { describe, expect, it } from 'vitest';
 import { compare } from './baseline.ts';
 import { loadSubset, SUBSETS } from './load.ts';
@@ -11,8 +11,7 @@ const sets = loadSubset(SUBSETS.ci);
  * accuracy varies), so these tests check the scorer and nothing else.
  */
 async function fresh(): Promise<MatchResult> {
-  const ref = (setId: string, key?: string): LineRef | undefined => {
-    if (!key) return undefined;
+  const ref = (setId: string, key: string): LineRef => {
     const [role, n] = key.split(':');
     return { docId: `${setId}/${role}`, lineNo: Number(n) };
   };
@@ -27,14 +26,14 @@ async function fresh(): Promise<MatchResult> {
         role: roleOf[d.role as keyof typeof roleOf],
       })),
       lineMatches: truth.lineMatches.map((m) => ({
-        ...(m.po ? { po: ref(truth.setId, m.po)! } : {}),
-        ...(m.rr ? { rr: ref(truth.setId, m.rr)! } : {}),
-        ...(m.inv ? { inv: ref(truth.setId, m.inv)! } : {}),
+        ...(m.po ? { po: ref(truth.setId, m.po) } : {}),
+        rr: m.rr.map((k) => ref(truth.setId, k)),
+        inv: m.inv.map((k) => ref(truth.setId, k)),
         method: 'SKU' as const,
       })),
       exceptions: truth.exceptions.map((e) => ({
         type: e.type,
-        lines: e.lineKeys.map((k) => ref(truth.setId, k)!),
+        lines: e.lineKeys.map((k) => ref(truth.setId, k)),
         documentIds: e.documentRoles.map((r) => `${truth.setId}/${r}`),
         ...(e.type === 'MISSING_DOCUMENT'
           ? {
@@ -62,23 +61,24 @@ describe('scorer (M2 AC-11)', () => {
   it('dropping one line match lowers link recall by exactly its pairs', async () => {
     const result = await fresh();
     const truePairs = score(sets, result).counts;
-    const group = result.groups.find((g) => g.lineMatches.some((m) => m.po && m.rr && m.inv))!;
-    const idx = group.lineMatches.findIndex((m) => m.po && m.rr && m.inv);
+    const full = (m: LineMatch) => Boolean(m.po) && m.rr.length === 1 && m.inv.length === 1;
+    const group = result.groups.find((g) => g.lineMatches.some(full))!;
+    const idx = group.lineMatches.findIndex(full);
     group.lineMatches.splice(idx, 1); // a full PO-RR-invoice match = 3 pairs
     const r = score(sets, result);
     const totalPairs = sets.reduce(
       (n, s) =>
         n +
         s.truth.lineMatches.reduce((k, m) => {
-          const sides = [m.po, m.rr, m.inv].filter(Boolean).length;
-          return k + (sides * (sides - 1)) / 2;
+          const po = m.po ? 1 : 0;
+          return k + po * (m.rr.length + m.inv.length) + m.rr.length * m.inv.length;
         }, 0),
       0,
     );
     expect(r.scores.linkPrecision).toBe(100);
     expect(r.scores.linkRecall).toBeCloseTo((100 * (totalPairs - 3)) / totalPairs, 1);
     expect(r.mistakes.filter((m) => m.kind === 'missed_link')).toHaveLength(3);
-    expect(truePairs.sets).toBe(20);
+    expect(truePairs.sets).toBe(sets.length);
   });
 
   it('a wrong amount counts as detected but lowers amount accuracy', async () => {

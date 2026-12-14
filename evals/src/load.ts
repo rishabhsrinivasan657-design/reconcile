@@ -2,9 +2,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fromTruthDocument, GroundTruth, type ExtractedDocument } from '@reconcile/core';
 
-export interface LoadedSet {
-  truth: GroundTruth;
+/** What the scorer needs to know about a set: its documents' values and the right answers. */
+export interface ScorableSet {
+  truth: Pick<GroundTruth, 'setId' | 'poNumber' | 'lineMatches' | 'exceptions' | 'planted'>;
   docs: ExtractedDocument[];
+}
+
+/** A set with its rendered documents on disk. */
+export interface LoadedSet extends ScorableSet {
+  truth: GroundTruth;
 }
 
 export const evalsDir = path.resolve(import.meta.dirname, '..');
