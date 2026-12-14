@@ -175,7 +175,7 @@ function Qty({ lines }: { lines: Line[] }) {
     <>
       {qtyTotal(lines)}
       {lines.length > 1 && (
-        <div className="faint small">
+        <div className="faint small" style={{ whiteSpace: 'nowrap' }}>
           {lines.map((l, i) => (
             <span key={`${l.docId}:${l.lineNo}`}>
               {i > 0 && ' + '}

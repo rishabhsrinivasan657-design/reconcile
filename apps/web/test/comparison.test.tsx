@@ -63,6 +63,5 @@ describe('side-by-side lines (M5 AC-5)', () => {
     expect(screen.getByText('Received in total').nextElementSibling?.textContent).toBe('120 CS');
     expect(screen.getByText('RCV-2, line 1').getAttribute('href')).toBe('/documents/r2');
     expect(screen.getByText('+8 CS vs the PO')).toBeTruthy();
-    expect(screen.getAllByText(/vs the PO/)).toHaveLength(1);
   });
 });

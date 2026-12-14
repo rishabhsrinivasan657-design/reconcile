@@ -127,14 +127,16 @@ describe.skipIf(!testDbUrl)('API for the website (M5 AC-1, AC-2, AC-4–AC-7)', 
     const detail = await get(`/exceptions/${price.id}`);
     const row = detail.comparison[0];
     expect(row.po.unitPrice).toBeTruthy();
-    expect(row.invoice.unitPrice).toBeTruthy();
-    expect(row.po.unitPrice).not.toBe(row.invoice.unitPrice);
+    expect(row.invoice[0].unitPrice).toBeTruthy();
+    expect(row.po.unitPrice).not.toBe(row.invoice[0].unitPrice);
     expect(detail.documents.length).toBeGreaterThanOrEqual(2);
 
     const extra = list.find((e: { type: string }) => e.type === 'UNMATCHED_LINE');
     const extraDetail = await get(`/exceptions/${extra.id}`);
     expect(
-      extraDetail.comparison.some((r: { invoice: unknown; po: unknown }) => r.invoice && !r.po),
+      extraDetail.comparison.some(
+        (r: { invoice: unknown[]; po: unknown }) => r.invoice.length === 1 && !r.po,
+      ),
     ).toBe(true);
   });
 

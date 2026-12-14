@@ -1,5 +1,5 @@
 /**
- * Load the live demo's data (M7): the 20 CI test sets, read by the worker with the recorded AI
+ * Load the live demo's data (M7): the 40 CI test sets, read by the worker with the recorded AI
  * answers. Runs once: it does nothing if any document already exists, so redeploys keep the demo's
  * decisions.
  */

@@ -80,6 +80,7 @@ const routes = {
       uom: 'CS',
       ordered: 48,
       received: 38,
+      deliveries: [30, 8],
       billed: 48,
       unitPrice: '232.97',
       amount: '2329.70',
@@ -97,6 +98,7 @@ const routes = {
       uom: 'EA',
       ordered: 71,
       received: 47,
+      deliveries: [47],
       billed: 47,
       unitPrice: '13.01',
       amount: '0.00',
@@ -281,6 +283,8 @@ describe('MCP tools (M6)', () => {
     expect(t).toMatch(
       /paired by AI \(«Chunky Nut Spread is the vendor name for Crunchy Almond Butter; same 12 oz size»\)/,
     );
+    // Several deliveries: the total and how it adds up (M8).
+    expect(t).toMatch(/Crunchy Almond Butter, 12 oz»: ordered 5, received 5 \(3 \+ 2\), billed 5/);
     const data = r.structuredContent as {
       lines: { pairedBy: string }[];
       problems: { link: string }[];
