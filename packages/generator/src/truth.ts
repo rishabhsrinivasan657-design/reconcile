@@ -1,12 +1,11 @@
 import {
   Decimal,
-  lineKey,
   toCents,
   type ExceptionType,
   type TruthException,
   type TruthLineMatch,
 } from '@reconcile/core';
-import type { DocSpec, LineLink, SetSpec } from './model.ts';
+import type { DocSpec, LineLink, LineSpec, SetSpec } from './model.ts';
 
 /** PRD default price tolerance: prices within max($0.01, 0.5%) count as equal. */
 export const PRICE_TOLERANCE = { abs: '0.01', pct: '0.005' } as const;
@@ -17,58 +16,85 @@ export interface LineImpact {
   informational: boolean;
 }
 
+/** One invoice line of an ordered item. Lines must be in billing order (earliest first). */
+export interface Bill {
+  qty: number;
+  price: string;
+}
+
 /**
- * PRD FR-09 for one matched line: each billed unit is counted at most once.
- * o = ordered, r = received, b = billed, pPo / pInv = PO and invoice unit prices.
+ * PRD FR-09 for one ordered item: each billed unit is counted at most once (ADR-0017).
+ * o = ordered, r = received (all deliveries), bills = its invoice lines, pPo = PO unit price.
+ * `bill` on a result is the index of the one invoice line it concerns.
  *
- * This is the generator's own implementation of the rules (ADR-0008). The M2 matching engine
- * implements them independently, so the two can catch each other's bugs.
+ * This is the generator's own implementation of the rules (ADR-0008): it walks through the billed
+ * units one by one. The matching engine computes the same amounts with ranges, so the two can
+ * catch each other's bugs.
  */
-export function lineImpacts(
+export function itemImpacts(
   o: number,
   r: number,
-  b: number,
+  bills: readonly Bill[],
   pPo: string,
-  pInv: string,
-): LineImpact[] {
-  const out: LineImpact[] = [];
-  const price = new Decimal(pInv);
-  const money = (units: number) => toCents(price.times(units));
+): (LineImpact & { bill?: number })[] {
+  let notReceived = new Decimal(0);
+  let notOrdered = new Decimal(0);
+  const overcharge = bills.map(() => new Decimal(0));
+  let unit = 0;
+  let paidUnordered = false;
+  bills.forEach((bill, i) => {
+    for (let n = 0; n < bill.qty; n++) {
+      unit++;
+      if (unit > r) {
+        notReceived = notReceived.plus(bill.price);
+        continue;
+      }
+      if (unit > o) {
+        notOrdered = notOrdered.plus(bill.price);
+        paidUnordered = true;
+      }
+      overcharge[i] = overcharge[i]!.plus(bill.price).minus(pPo);
+    }
+  });
 
-  if (r < o) {
-    out.push(
-      b > r
-        ? { type: 'SHORT_SHIP', amount: money(b - r), informational: false }
-        : { type: 'SHORT_SHIP', amount: '0.00', informational: true },
-    );
-  } else if (r > o) {
-    const paidUnordered = Math.min(b, r) - o;
-    out.push(
-      paidUnordered > 0
-        ? { type: 'OVER_SHIP', amount: money(paidUnordered), informational: false }
-        : { type: 'OVER_SHIP', amount: '0.00', informational: true },
-    );
-  }
-  if (r >= o && b > r) {
-    out.push({ type: 'QTY_BILLED_NOT_RECEIVED', amount: money(b - r), informational: false });
-  }
+  const out: (LineImpact & { bill?: number })[] = [];
+  const extra = unit > r;
+  if (r < o) out.push({ type: 'SHORT_SHIP', amount: toCents(notReceived), informational: !extra });
+  if (r > o)
+    out.push({ type: 'OVER_SHIP', amount: toCents(notOrdered), informational: !paidUnordered });
+  if (r >= o && extra)
+    out.push({
+      type: 'QTY_BILLED_NOT_RECEIVED',
+      amount: toCents(notReceived),
+      informational: false,
+    });
   const tolerance = Decimal.max(PRICE_TOLERANCE.abs, new Decimal(pPo).times(PRICE_TOLERANCE.pct));
-  if (new Decimal(pInv).minus(pPo).abs().greaterThan(tolerance)) {
-    const amount = toCents(new Decimal(pInv).minus(pPo).times(Math.min(b, r)));
-    out.push({ type: 'PRICE_VARIANCE', amount, informational: false });
-  }
+  bills.forEach((bill, i) => {
+    if (new Decimal(bill.price).minus(pPo).abs().greaterThan(tolerance))
+      out.push({
+        type: 'PRICE_VARIANCE',
+        amount: toCents(overcharge[i]!),
+        informational: false,
+        bill: i,
+      });
+  });
   return out;
 }
+
+/** The common case: one delivery and one invoice line. */
+export const lineImpacts = (o: number, r: number, b: number, pPo: string, pInv: string) =>
+  itemImpacts(o, r, [{ qty: b, price: pInv }], pPo).map(
+    ({ type, amount, informational }): LineImpact => ({ type, amount, informational }),
+  );
 
 const doc = (set: SetSpec, role: string): DocSpec | undefined =>
   set.docs.find((d) => d.role === role);
 
-function keys(link: LineLink): string[] {
-  return [
-    ...(link.po !== undefined ? [lineKey('po', link.po)] : []),
-    ...(link.rr !== undefined ? [lineKey('rr', link.rr)] : []),
-    ...(link.inv !== undefined ? [lineKey('inv-1', link.inv)] : []),
-  ];
+const roleIn = (key: string) => key.split(':')[0]!;
+
+function lineAt(set: SetSpec, key: string): LineSpec {
+  const [role, lineNo] = key.split(':');
+  return doc(set, role!)!.lines[Number(lineNo) - 1]!;
 }
 
 /** Expected exceptions for a set, derived from how it was constructed, never from a matcher. */
@@ -89,49 +115,40 @@ export function expectedExceptions(set: SetSpec): TruthException[] {
     return out;
   }
 
-  const po = doc(set, 'po')!;
-  const rr = doc(set, 'rr')!;
+  const report = (lineKeys: string[], impact: LineImpact) =>
+    out.push({ ...impact, lineKeys, documentRoles: [...new Set(lineKeys.map(roleIn))] });
   for (const link of set.links) {
-    const poLine = link.po !== undefined ? po.lines[link.po - 1] : undefined;
-    const rrLine = link.rr !== undefined ? rr.lines[link.rr - 1] : undefined;
-    const invLine = link.inv !== undefined ? inv1!.lines[link.inv - 1] : undefined;
-    const roles = [poLine && 'po', rrLine && 'rr', invLine && 'inv-1'].filter(Boolean) as string[];
-
-    if (invLine && !poLine) {
-      out.push({
-        type: 'UNMATCHED_LINE',
-        lineKeys: keys(link),
-        documentRoles: roles,
-        amount: invLine.lineTotal!,
-        informational: false,
-      });
+    const { po, rr, inv } = link;
+    if (!po) {
+      for (const key of inv)
+        report([key], {
+          type: 'UNMATCHED_LINE',
+          amount: lineAt(set, key).lineTotal!,
+          informational: false,
+        });
       continue;
     }
-    if (poLine && !invLine) {
-      out.push({
-        type: 'UNMATCHED_LINE',
-        lineKeys: keys(link),
-        documentRoles: roles,
-        amount: '0.00',
-        informational: true,
-      });
+    if (inv.length === 0) {
+      report([po, ...rr], { type: 'UNMATCHED_LINE', amount: '0.00', informational: true });
       continue;
     }
-    if (!poLine || !invLine) continue;
-    const impacts = lineImpacts(
-      poLine.qty,
-      rrLine?.qty ?? 0,
-      invLine.qty,
-      poLine.unitPrice!,
-      invLine.unitPrice!,
-    );
-    for (const impact of impacts) {
-      out.push({ ...impact, lineKeys: keys(link), documentRoles: roles });
+    const ordered = lineAt(set, po);
+    const received = rr.reduce((n, k) => n + lineAt(set, k).qty, 0);
+    const bills = inv.map((k) => ({ qty: lineAt(set, k).qty, price: lineAt(set, k).unitPrice! }));
+    for (const { bill, ...impact } of itemImpacts(
+      ordered.qty,
+      received,
+      bills,
+      ordered.unitPrice!,
+    )) {
+      // A wrong price belongs to one invoice line; a wrong quantity to all of them together.
+      report([po, ...rr, ...(bill === undefined ? inv : [inv[bill]!])], impact);
     }
   }
 
+  // A second invoice is either a duplicate or the rest of a split bill (then its lines are linked).
   const inv2 = doc(set, 'inv-2');
-  if (inv2) {
+  if (inv2 && !set.links.some((l) => l.inv.some((k) => roleIn(k) === 'inv-2'))) {
     out.push({
       type: 'DUPLICATE_INVOICE',
       lineKeys: [],
@@ -143,10 +160,5 @@ export function expectedExceptions(set: SetSpec): TruthException[] {
   return out;
 }
 
-export function expectedLineMatches(set: SetSpec): TruthLineMatch[] {
-  return set.links.map((l) => ({
-    ...(l.po !== undefined ? { po: lineKey('po', l.po) } : {}),
-    ...(l.rr !== undefined ? { rr: lineKey('rr', l.rr) } : {}),
-    ...(l.inv !== undefined ? { inv: lineKey('inv-1', l.inv) } : {}),
-  }));
-}
+export const expectedLineMatches = (set: SetSpec): TruthLineMatch[] =>
+  set.links.map((l: LineLink) => ({ ...l }));

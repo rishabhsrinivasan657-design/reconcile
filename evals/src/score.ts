@@ -1,6 +1,6 @@
-import type { ExceptionType, MatchException, MatchResult } from '@reconcile/core';
+import type { ExceptionType, LineRef, MatchException, MatchResult } from '@reconcile/core';
 import { ExceptionType as ExceptionTypes } from '@reconcile/core';
-import { roleOf, setOf, type LoadedSet } from './load.ts';
+import { roleOf, setOf, type ScorableSet } from './load.ts';
 
 /** Quality metrics on a 0-100 scale (M2 AC-11). These are the ones the baseline gate checks. */
 export interface Scores {
@@ -47,14 +47,13 @@ const pct = (num: number, den: number) => (den === 0 ? 100 : (100 * num) / den);
 const f1 = (p: number, r: number) => (p + r === 0 ? 0 : (2 * p * r) / (p + r));
 const round = (n: number) => Math.round(n * 100) / 100;
 
-/** "S0010|po:3|rr:5" for every pair of sides in a line match. */
-function linkPairs(setId: string, keys: (string | undefined)[]): string[] {
-  const present = keys.filter((k): k is string => k !== undefined);
-  const out: string[] = [];
-  for (let i = 0; i < present.length; i++) {
-    for (let j = i + 1; j < present.length; j++) out.push(`${setId}|${present[i]}|${present[j]}`);
-  }
-  return out;
+/** "S0010|po:3|rr:5" for every pair of lines on different sides (order, delivery, invoice). */
+function linkPairs(setId: string, po: string | undefined, rr: string[], inv: string[]): string[] {
+  const pairs = [
+    ...(po ? [...rr, ...inv].map((k) => [po, k]) : []),
+    ...rr.flatMap((r) => inv.map((i) => [r, i])),
+  ];
+  return pairs.map(([a, b]) => `${setId}|${a}|${b}`);
 }
 
 const missingRole = { po: 'po', rr: 'rr', invoice: 'inv-1' } as const;
@@ -71,7 +70,7 @@ function predictedKey(e: MatchException): { setId: string; key: string } {
   return { setId, key: `${setId}|${e.type}|${what.join(',')}` };
 }
 
-export function score(sets: readonly LoadedSet[], result: MatchResult): ScoreReport {
+export function score(sets: readonly ScorableSet[], result: MatchResult): ScoreReport {
   const mistakes: Mistake[] = [];
 
   // ---- grouping ----
@@ -105,17 +104,16 @@ export function score(sets: readonly LoadedSet[], result: MatchResult): ScoreRep
   // ---- line links ----
   const truePairs = new Set(
     sets.flatMap((s) =>
-      s.truth.lineMatches.flatMap((m) => linkPairs(s.truth.setId, [m.po, m.rr, m.inv])),
+      s.truth.lineMatches.flatMap((m) => linkPairs(s.truth.setId, m.po, m.rr, m.inv)),
     ),
   );
   const predPairs = new Set(
     result.groups.flatMap((g) =>
       g.lineMatches.flatMap((m) => {
-        const ref = m.po ?? m.rr ?? m.inv;
+        const ref = m.po ?? m.rr[0] ?? m.inv[0];
         if (!ref) return [];
-        const key = (r?: { docId: string; lineNo: number }) =>
-          r ? `${roleOf(r.docId)}:${r.lineNo}` : undefined;
-        return linkPairs(setOf(ref.docId), [key(m.po), key(m.rr), key(m.inv)]);
+        const key = (r: LineRef) => `${roleOf(r.docId)}:${r.lineNo}`;
+        return linkPairs(setOf(ref.docId), m.po && key(m.po), m.rr.map(key), m.inv.map(key));
       }),
     ),
   );

@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 2,
+  "setId": "S0215",
+  "seed": 42,
+  "generatorVersion": "0.6.0",
+  "poNumber": "HP-PO-107653",
+  "vendorCode": "HRVM",
+  "documents": [
+    {
+      "file": "po.pdf",
+      "role": "po",
+      "type": "PO",
+      "format": "pdf",
+      "template": "classic",
+      "pages": 1,
+      "fields": {
+        "vendorName": {
+          "page": 1,
+          "bbox": [
+            0.0915,
+            0.2121,
+            0.2462,
+            0.2258
+          ],
+          "value": "Harvest Mill Bakery Inc."
+        },
+        "docNumber": {
+          "page": 1,
+          "bbox": [
+            0.8178,
+            0.0985,
+            0.9183,
+            0.1121
+          ],
+          "value": "HP-PO-107653"
+        },
+        "date": {
+          "page": 1,
+          "bbox": [
+            0.8447,
+            0.1162,
+            0.9183,
+            0.1298
+          ],
+          "value": "2026-06-10"
+        },
+        "lines": [
+          {
+            "lineNo": 1,
+            "sku": {
+              "page": 1,
+              "bbox": [
+                0.0882,
+                0.2901,
+                0.1515,
+                0.303
+              ],
+              "value": "HR-13802"
+            },
+            "description": {
+              "page": 1,
+              "bbox": [
+                0.2026,
+                0.2901,
+                0.4715,
+                0.303
+              ],
+              "value": "Harvest Mill Rosemary Seed Crackers, 5 oz"
+            },
+            "qty": {
+              "page": 1,
+              "bbox": [
+                0.6185,
+                0.2901,
+                0.634,
+                0.303
+              ],
+              "value": 44
+            },
+            "uom": {
+              "page": 1,
+              "bbox": [
+                0.6471,
+                0.2901,
+                0.6664,
+                0.303
+              ],
+              "value": "CS"
+            },
+            "unitPrice": {
+              "page": 1,
+              "bbox": [
+                0.7516,
+                0.2901,
+                0.7941,
+                0.303
+              ],
+              "value": "31.51"
+            },
+            "lineTotal": {
+              "page": 1,
+              "bbox": [
+                0.85,
+                0.2901,
+                0.9118,
+                0.303
+              ],
+              "value": "1386.44"
+            }
+          },
+          {
+            "lineNo": 2,
+            "sku": {
+              "page": 1,
+              "bbox": [
+                0.0882,
+                0.3128,
+                0.1515,
+                0.3257
+              ],
+              "value": "HR-13418"
+            },
+            "description": {
+              "page": 1,
+              "bbox": [
+                0.2026,
+                0.3128,
+                0.4604,
+                0.3257
+              ],
+              "value": "Harvest Mill Sea Salt Seed Crackers, 9 oz"
+            },
+            "qty": {
+              "page": 1,
+              "bbox": [
+                0.6185,
+                0.3128,
+                0.634,
+                0.3257
+              ],
+              "value": 44
+            },
+            "uom": {
+              "page": 1,
+              "bbox": [
+                0.6471,
+                0.3128,
+                0.6664,
+                0.3257
+              ],
+              "value": "CS"
+            },
+            "unitPrice": {
+              "page": 1,
+              "bbox": [
+                0.7516,
+                0.3128,
+                0.7941,
+                0.3257
+              ],
+              "value": "52.74"
+            },
+            "lineTotal": {
+              "page": 1,
+              "bbox": [
+                0.85,
+                0.3128,
+                0.9118,
+                0.3257
+              ],
+              "value": "2320.56"
+            }
+          }
+        ],
+        "subtotal": {
+          "page": 1,
+          "bbox": [
+            0.8464,
+            0.346,
+            0.9118,
+            0.3596
+          ],
+          "value": "3707.00"
+        },
+        "total": {
+          "page": 1,
+          "bbox": [
+            0.8464,
+            0.3687,
+            0.9118,
+            0.3823
+          ],
+          "value": "3707.00"
+        }
+      }
+    },
+    {
+      "file": "rr.pdf",
+      "role": "rr",
+      "type": "RR",
+      "format": "pdf",
+      "template": "erp",
+      "pages": 1,
+      "fields": {
+        "vendorName": {
+          "page": 1,
+          "bbox": [
+            0.0817,
+            0.1957,
+            0.2699,
+            0.2078
+          ],
+          "value": "Harvest Mill Bakery Inc."
+        },
+        "docNumber": {
+          "page": 1,
+          "bbox": [
+            0.2451,
+            0.1263,
+            0.3235,
+            0.1384
+          ],
+          "value": "RCV-506657"
+        },
+        "poNumber": {
+          "page": 1,
+          "bbox": [
+            0.6732,
+            0.1263,
+            0.7673,
+            0.1384
+          ],
+          "value": "HP-PO-107653"
+        },
+        "date": {
+          "page": 1,
+          "bbox": [
+            0.2451,
+            0.1414,
+            0.3314,
+            0.1535
+          ],
+          "value": "2026-06-13"
+        },
+        "lines": [
+          {
+            "lineNo": 1,
+            "sku": {
+              "page": 1,
+              "bbox": [
+                0.2222,
+                0.2831,
+                0.281,
+                0.2945
+              ],
+              "value": "HR-13418"
+            },
+            "description": {
+              "page": 1,
+              "bbox": [
+                0.3366,
+                0.2831,
+                0.6381,
+                0.2945
+              ],
+              "value": "Harvest Mill Sea Salt Seed Crackers, 9 oz"
+            },
+            "qty": {
+              "page": 1,
+              "bbox": [
+                0.1356,
+                0.2831,
+                0.1503,
+                0.2945
+              ],
+              "value": 44
+            },
+            "uom": {
+              "page": 1,
+              "bbox": [
+                0.1634,
+                0.2831,
+                0.1781,
+                0.2945
+              ],
+              "value": "CS"
+            }
+          },
+          {
+            "lineNo": 2,
+            "sku": {
+              "page": 1,
+              "bbox": [
+                0.2222,
+                0.2983,
+                0.281,
+                0.3097
+              ],
+              "value": "HR-13802"
+            },
+            "description": {
+              "page": 1,
+              "bbox": [
+                0.3366,
+                0.2983,
+                0.6381,
+                0.3097
+              ],
+              "value": "Harvest Mill Rosemary Seed Crackers, 5 oz"
+            },
+            "qty": {
+              "page": 1,
+              "bbox": [
+                0.1356,
+                0.2983,
+                0.1503,
+                0.3097
+              ],
+              "value": 44
+            },
+            "uom": {
+              "page": 1,
+              "bbox": [
+                0.1634,
+                0.2983,
+                0.1781,
+                0.3097
+              ],
+              "value": "CS"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "lineMatches": [
+    {
+      "po": "po:1",
+      "rr": [
+        "rr:2"
+      ],
+      "inv": []
+    },
+    {
+      "po": "po:2",
+      "rr": [
+        "rr:1"
+      ],
+      "inv": []
+    }
+  ],
+  "exceptions": [
+    {
+      "type": "MISSING_DOCUMENT",
+      "lineKeys": [],
+      "documentRoles": [
+        "inv-1"
+      ],
+      "amount": "0.00",
+      "informational": true
+    }
+  ],
+  "planted": [
+    {
+      "type": "missing_document",
+      "lineKeys": [],
+      "details": {
+        "missing": "inv-1"
+      }
+    }
+  ]
+}

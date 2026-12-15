@@ -1,5 +1,5 @@
 import { ExtractedDocument } from '@reconcile/core';
-import type { Document, Prisma, PrismaClient } from '@reconcile/db';
+import type { Document, LineMatch, Prisma, PrismaClient } from '@reconcile/db';
 import type { z } from 'zod';
 import type { ExceptionStatus, ExceptionType, ExceptionView, Line } from './schemas.ts';
 
@@ -63,6 +63,15 @@ export function exceptionView(
       : null,
   };
 }
+
+/** Every line key of a line match: the PO line, all deliveries, and all invoice lines. */
+export const lineKeysOf = (m: Pick<LineMatch, 'poLineKey' | 'rrLineKeys' | 'invLineKeys'>) => [
+  ...(m.poLineKey ? [m.poLineKey] : []),
+  ...m.rrLineKeys,
+  ...m.invLineKeys,
+];
+
+export const docIdOf = (lineKey: string) => lineKey.split(':')[0]!;
 
 /** Largest money at risk first; informational ($0 impact) problems last. */
 export const byImpact = (a: z.infer<typeof ExceptionView>, b: z.infer<typeof ExceptionView>) =>

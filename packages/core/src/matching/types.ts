@@ -8,10 +8,11 @@ export interface LineRef {
 
 export type DocRoleInGroup = 'po' | 'rr' | 'invoice' | 'duplicate';
 
+/** One ordered item with every delivery and invoice line that belongs to it (ADR-0017). */
 export interface LineMatch {
   po?: LineRef;
-  rr?: LineRef;
-  inv?: LineRef;
+  rr: LineRef[];
+  inv: LineRef[];
   method: 'SKU' | 'FUZZY';
   /** Fuzzy pairs only: similarity in [0,1] and a human-readable reason. */
   confidence?: number;

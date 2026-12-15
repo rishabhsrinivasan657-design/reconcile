@@ -152,7 +152,7 @@ describe('duplicates (AC-6)', () => {
     expect(g.exceptions).toMatchObject([
       { type: 'DUPLICATE_INVOICE', documentIds: ['a', 'b'], amount: '25.00' },
     ]);
-    expect(g.lineMatches.every((m) => m.inv?.docId !== 'b')).toBe(true);
+    expect(g.lineMatches.every((m) => m.inv.every((l) => l.docId !== 'b'))).toBe(true);
   });
 
   it('same vendor and total within the window, even with a new number', async () => {
@@ -208,7 +208,7 @@ describe('line pairing (AC-3)', () => {
       ])
     ).groups[0]!;
     const fuzzy = g.lineMatches.find((m) => m.method === 'FUZZY')!;
-    expect(fuzzy).toMatchObject({ po: { lineNo: 1 }, rr: { lineNo: 2 }, inv: { lineNo: 1 } });
+    expect(fuzzy).toMatchObject({ po: { lineNo: 1 }, rr: [{ lineNo: 2 }], inv: [{ lineNo: 1 }] });
     expect(fuzzy.confidence).toBeGreaterThan(0.75);
     expect(fuzzy.reason).toMatch(/btr.*butter|sizes match/);
     expect(g.exceptions).toEqual([]);

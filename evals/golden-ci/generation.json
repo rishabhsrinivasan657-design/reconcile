@@ -1,8 +1,8 @@
 {
-  "generatorVersion": "0.5.0",
+  "generatorVersion": "0.6.0",
   "seed": 42,
-  "setsGenerated": 200,
-  "setsWritten": 20,
+  "setsGenerated": 320,
+  "setsWritten": 40,
   "rates": {
     "cleanSetRate": 0.3,
     "scanRate": 0.2,
@@ -19,6 +19,40 @@
       "duplicate_invoice": 0.08,
       "price_noise": 0.15,
       "vendor_name": 0.15
+    },
+    "situations": {
+      "split_invoice": 0,
+      "split_delivery": 0,
+      "repeated_line": 0,
+      "repeat_order": 0,
+      "resent_new_number": 0,
+      "two_problems": 0
+    }
+  },
+  "challengeRates": {
+    "cleanSetRate": 0.1,
+    "scanRate": 0.2,
+    "errors": {
+      "short_ship_billed_full": 0.3,
+      "short_ship_billed_correctly": 0.2,
+      "over_ship": 0.25,
+      "billed_not_received": 0.25,
+      "price_change": 0.35,
+      "description_typo": 0.35,
+      "sku_omitted": 0.3,
+      "extra_invoice_line": 0.25,
+      "missing_document": 0.3,
+      "duplicate_invoice": 0.25,
+      "price_noise": 0.3,
+      "vendor_name": 0.3
+    },
+    "situations": {
+      "split_invoice": 0.11,
+      "split_delivery": 0.09,
+      "repeated_line": 0.09,
+      "repeat_order": 0.08,
+      "resent_new_number": 0.08,
+      "two_problems": 0.09
     }
   },
   "ciSubset": [
@@ -41,6 +75,26 @@
     "S0083",
     "S0115",
     "S0134",
-    "S0182"
+    "S0182",
+    "S0204",
+    "S0205",
+    "S0206",
+    "S0207",
+    "S0211",
+    "S0212",
+    "S0215",
+    "S0217",
+    "S0218",
+    "S0219",
+    "S0221",
+    "S0227",
+    "S0235",
+    "S0236",
+    "S0239",
+    "S0262",
+    "S0268",
+    "S0308",
+    "S0311",
+    "S0320"
   ]
 }

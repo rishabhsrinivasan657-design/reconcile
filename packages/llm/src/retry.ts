@@ -22,8 +22,10 @@ function retryAfterMs(err: unknown): number | undefined {
     typeof (headers as { get?: unknown })?.get === 'function'
       ? (headers as { get: (k: string) => string | null }).get('retry-after')
       : (headers as Record<string, string> | undefined)?.['retry-after'];
-  if (!raw) return undefined;
-  const secs = Number(raw);
+  // Gemini puts the wait in its message instead: "Please retry in 27.68s."
+  const inText = /retry in ([\d.]+)s\b/i.exec(String((err as Error)?.message ?? ''))?.[1];
+  if (!raw && !inText) return undefined;
+  const secs = Number(raw ?? inText);
   return Number.isFinite(secs) ? secs * 1000 : undefined;
 }
 
@@ -31,6 +33,8 @@ function retryAfterMs(err: unknown): number | undefined {
 export function isPermanentQuotaError(err: unknown): boolean {
   const e = err as { code?: unknown; error?: { code?: unknown }; message?: unknown };
   const text = `${String(e?.code ?? '')} ${String(e?.error?.code ?? '')} ${String(e?.message ?? err)}`;
+  // Gemini words a per-minute limit like a used-up quota; only its quota id tells them apart.
+  if (/PerMinute/.test(text) && !/PerDay/.test(text)) return false;
   return /insufficient_quota|no credits|billing|exceeded your current quota/i.test(text);
 }
 

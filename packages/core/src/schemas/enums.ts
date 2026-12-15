@@ -3,12 +3,16 @@ import { z } from 'zod';
 export const DocType = z.enum(['PO', 'RR', 'INVOICE']);
 export type DocType = z.infer<typeof DocType>;
 
-/** A document's role within its set: the PO, the receiving report, or invoice #n. */
-export const DocRole = z.string().regex(/^(po|rr|inv-\d+)$/, 'must be po, rr, or inv-<n>');
+/** A document's role within its set: the PO, a receiving report (`rr`, `rr-2`), or invoice #n. */
+export const DocRole = z
+  .string()
+  .regex(/^(po|rr(-\d+)?|inv-\d+)$/, 'must be po, rr, rr-<n>, or inv-<n>');
 export type DocRole = z.infer<typeof DocRole>;
 
 /** `<role>:<1-based line number>`, e.g. `po:3`, `inv-1:5`. Shared by DB rows and answer keys. */
-export const LineKey = z.string().regex(/^(po|rr|inv-\d+):\d+$/, 'must look like po:3 or inv-1:5');
+export const LineKey = z
+  .string()
+  .regex(/^(po|rr(-\d+)?|inv-\d+):\d+$/, 'must look like po:3 or inv-1:5');
 export type LineKey = z.infer<typeof LineKey>;
 
 export const lineKey = (role: string, lineNo: number): LineKey => `${role}:${lineNo}`;
@@ -43,3 +47,17 @@ export const PlantedErrorType = z.enum([
   'vendor_name',
 ]);
 export type PlantedErrorType = z.infer<typeof PlantedErrorType>;
+
+/**
+ * Situations the generator can plant (M8 AC-9). Unlike an error, a situation may be harmless: its
+ * `variant` detail says which version was planted.
+ */
+export const SituationType = z.enum([
+  'split_invoice',
+  'split_delivery',
+  'repeated_line',
+  'repeat_order',
+  'resent_new_number',
+  'two_problems',
+]);
+export type SituationType = z.infer<typeof SituationType>;

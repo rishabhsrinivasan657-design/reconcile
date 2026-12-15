@@ -2,8 +2,8 @@
   "match": {
     "stage": "match",
     "subset": "ci",
-    "sets": 20,
-    "generatorVersion": "0.5.0",
+    "sets": 40,
+    "generatorVersion": "0.6.0",
     "fuzzy": "hybrid",
     "metrics": {
       "groupingAccuracy": 100,
@@ -19,25 +19,25 @@
   "extract": {
     "stage": "extract",
     "subset": "ci",
-    "sets": 20,
-    "generatorVersion": "0.5.0",
+    "sets": 40,
+    "generatorVersion": "0.6.0",
     "provider": "gemini",
     "model": "gemini-3.5-flash-lite",
     "promptVersion": "extract.v2",
     "metrics": {
-      "fieldPrecision": 99.78,
-      "fieldRecall": 99.78,
-      "fieldF1": 99.78,
-      "fieldF1Pdf": 99.91,
-      "fieldF1Scan": 99.47,
+      "fieldPrecision": 99.66,
+      "fieldRecall": 98.78,
+      "fieldF1": 99.22,
+      "fieldF1Pdf": 99.76,
+      "fieldF1Scan": 97.6,
       "docTypeAccuracy": 100
     }
   },
   "e2e": {
     "stage": "e2e",
     "subset": "ci",
-    "sets": 20,
-    "generatorVersion": "0.5.0",
+    "sets": 40,
+    "generatorVersion": "0.6.0",
     "provider": "gemini",
     "model": "gemini-3.5-flash-lite",
     "promptVersion": "extract.v2",
@@ -45,11 +45,28 @@
     "metrics": {
       "groupingAccuracy": 100,
       "linkPrecision": 100,
-      "linkRecall": 100,
-      "linkF1": 100,
-      "exceptionPrecision": 100,
+      "linkRecall": 98.11,
+      "linkF1": 99.05,
+      "exceptionPrecision": 95.31,
+      "exceptionRecall": 96.83,
+      "exceptionF1": 96.06,
+      "amountAccuracy": 100
+    }
+  },
+  "large": {
+    "stage": "large",
+    "subset": "large",
+    "sets": 600,
+    "generatorVersion": "0.6.0",
+    "fuzzy": "text",
+    "metrics": {
+      "groupingAccuracy": 100,
+      "linkPrecision": 100,
+      "linkRecall": 99.94,
+      "linkF1": 99.97,
+      "exceptionPrecision": 99.1,
       "exceptionRecall": 100,
-      "exceptionF1": 100,
+      "exceptionF1": 99.55,
       "amountAccuracy": 100
     }
   }

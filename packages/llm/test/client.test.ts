@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { BudgetExceeded, SpendLedger } from '../src/budget.ts';
 import { MemoryCacheStore } from '../src/cache.ts';
-import { LlmClient, ReplayMiss, type Invoker } from '../src/client.ts';
+import { InvalidAnswer, LlmClient, ReplayMiss, type Invoker } from '../src/client.ts';
 import { LlmEnv } from '../src/env.ts';
 import { DailyBudgetExceeded, RateLimiter } from '../src/limiter.ts';
 import { estimateCost } from '../src/prices.ts';
@@ -101,6 +101,34 @@ describe('retry (AC-2)', () => {
     });
     await expect(withRetry(fn, { clock: fakeClock() })).rejects.toThrow(/no credits/);
     expect(fn).toHaveBeenCalledTimes(1);
+  });
+
+  it("waits out Gemini's per-minute limit, which is worded like a used-up quota (M8)", async () => {
+    const clock = fakeClock();
+    const limited = (per: 'Minute' | 'Day') =>
+      Object.assign(
+        new Error(
+          '[429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. ' +
+            `Please retry in 27.68s. [{"quotaId":"GenerateRequestsPer${per}PerProjectPerModel-FreeTier"}]`,
+        ),
+        { status: 429 },
+      );
+    let calls = 0;
+    const ok = await withRetry(
+      async () => {
+        if (++calls === 1) throw limited('Minute');
+        return 'read';
+      },
+      { clock },
+    );
+    expect(ok).toBe('read');
+    expect(clock.slept).toEqual([27_680]);
+
+    const daily = vi.fn(async () => {
+      throw limited('Day');
+    });
+    await expect(withRetry(daily, { clock })).rejects.toThrow(/PerDay/);
+    expect(daily).toHaveBeenCalledTimes(1);
   });
 
   it('does not retry a 400', async () => {
@@ -256,6 +284,27 @@ describe('validation and repair', () => {
       }).generateStructured(req()),
     ).rejects.toThrow(/after one repair/);
     expect(sink.calls.at(-1)?.error).toMatch(/schema validation failed/);
+  });
+
+  it('records the bad answer: replay fails the same way, a live run asks again (M8)', async () => {
+    const cache = new MemoryCacheStore();
+    let n = 0;
+    const make = (mode: 'live' | 'replay') =>
+      new LlmClient({
+        env: testEnv(),
+        cache,
+        mode,
+        clock: fakeClock(),
+        invoker: async () => ({
+          parsed: ++n <= 2 ? { nope: true } : { total: '10.00' },
+          usage: { inputTokens: 1, outputTokens: 1 },
+        }),
+      });
+    await expect(make('live').generateStructured(req())).rejects.toThrow(InvalidAnswer);
+    await expect(make('replay').generateStructured(req())).rejects.toThrow(InvalidAnswer);
+    expect(n).toBe(2);
+    expect((await make('live').generateStructured(req())).data).toEqual({ total: '10.00' });
+    expect((await make('replay').generateStructured(req())).data).toEqual({ total: '10.00' });
   });
 });
 

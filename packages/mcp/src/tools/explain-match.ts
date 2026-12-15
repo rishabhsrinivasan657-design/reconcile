@@ -24,6 +24,9 @@ function pairedBy(
   return { by: 'similar wording', reason };
 }
 
+const total = (lines: { qty: number }[]) =>
+  lines.length ? lines.reduce((n, l) => n + l.qty, 0) : null;
+
 export function registerExplainMatch(server: McpServer, ctx: ToolContext) {
   server.registerTool(
     'explain_match',
@@ -53,8 +56,11 @@ export function registerExplainMatch(server: McpServer, ctx: ToolContext) {
         lines: z.array(
           z.object({
             po: Line,
-            received: z.number().nullable(),
-            invoice: Line,
+            received: z.number().nullable().describe('Total over all deliveries'),
+            deliveries: z.array(z.number()).describe('Quantity of each delivery'),
+            invoice: Line.describe('The first invoice line for the item; qty is that line only'),
+            billed: z.number().nullable().describe('Total over all invoice lines'),
+            billedParts: z.array(z.number()).describe('Quantity of each invoice line'),
             pairedBy: z.string(),
             reason: z.string().nullable(),
           }),
@@ -96,8 +102,11 @@ export function registerExplainMatch(server: McpServer, ctx: ToolContext) {
                 : null;
             return {
               po: side(m.lines.po),
-              received: m.lines.rr?.qty ?? null,
-              invoice: side(m.lines.invoice),
+              received: total(m.lines.rr),
+              deliveries: m.lines.rr.map((l) => l.qty),
+              invoice: side(m.lines.invoice[0] ?? null),
+              billed: total(m.lines.invoice),
+              billedParts: m.lines.invoice.map((l) => l.qty),
               pairedBy: p.by,
               reason: p.reason,
             };
@@ -155,6 +164,13 @@ export function registerExplainMatch(server: McpServer, ctx: ToolContext) {
           for (const l of notSku)
             text.push(
               `- PO ${quote(l.po?.description)} ↔ invoice ${quote(l.invoice?.description)}: paired by ${l.pairedBy}${l.reason ? ` (${quote(l.reason)})` : ''}`,
+            );
+          // Orders that came in several deliveries or bills: show how the numbers add up.
+          const parts = (n: number | null, of: number[]) =>
+            of.length > 1 ? `${n} (${of.join(' + ')})` : `${n ?? 'none'}`;
+          for (const l of lines.filter((x) => x.deliveries.length > 1 || x.billedParts.length > 1))
+            text.push(
+              `- ${quote(l.po?.description ?? l.invoice?.description)}: ordered ${l.po?.qty ?? 'none'}, received ${parts(l.received, l.deliveries)}, billed ${parts(l.billed, l.billedParts)}`,
             );
           text.push(data.link);
           return answer(text.filter(Boolean).join('\n'), data, [

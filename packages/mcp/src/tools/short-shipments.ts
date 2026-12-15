@@ -35,7 +35,8 @@ export function registerFindShortShipments(server: McpServer, ctx: ToolContext) 
             description: z.string(),
             uom: z.string(),
             ordered: z.number(),
-            received: z.number(),
+            received: z.number().describe('Total over all deliveries'),
+            deliveries: z.array(z.number()).describe('Quantity of each delivery'),
             billed: z.number().nullable(),
             amountAtRisk: z.string(),
             billedCorrectly: z.boolean(),
@@ -69,6 +70,7 @@ export function registerFindShortShipments(server: McpServer, ctx: ToolContext) 
           uom: r.uom,
           ordered: r.ordered,
           received: r.received,
+          deliveries: r.deliveries,
           billed: r.billed,
           amountAtRisk: r.amount,
           billedCorrectly: r.informational,
@@ -85,7 +87,7 @@ export function registerFindShortShipments(server: McpServer, ctx: ToolContext) 
         const lines = shown.map(
           (r, i) =>
             `${i + 1}. ${r.receivedOn ?? 'no date'} · ${r.poNumber} · vendor ${quote(r.vendor)} · ${quote(r.description)}${r.sku ? ` (${quote(r.sku)})` : ''}\n` +
-            `   ordered ${r.ordered} ${r.uom}, received ${r.received}, billed ${r.billed ?? 'no invoice line'} → ` +
+            `   ordered ${r.ordered} ${r.uom}, received ${r.received}${r.deliveries.length > 1 ? ` (${r.deliveries.join(' + ')})` : ''}, billed ${r.billed ?? 'no invoice line'} → ` +
             (r.billedCorrectly
               ? '$0 at risk (billed only what arrived)'
               : `${money(r.amountAtRisk)} at risk`) +

@@ -1,0 +1,413 @@
+{
+  "keyParts": ["1667354bf74549642296af35ebeb7986fc2b773a4c675fefab23ff99b6ea967e"],
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "extract.v2",
+  "data": {
+    "docType": "RR",
+    "vendorName": {
+      "v": "Pearl & Birch Personal Care",
+      "c": 1,
+      "p": 1,
+      "b": [223, 88, 236, 238]
+    },
+    "docNumber": {
+      "v": "RCV-507307",
+      "c": 1,
+      "p": 1,
+      "b": [135, 88, 146, 162]
+    },
+    "poNumber": {
+      "v": "HP-PO-107998",
+      "c": 1,
+      "p": 1,
+      "b": [135, 366, 146, 456]
+    },
+    "date": {
+      "v": "2026-04-22",
+      "c": 1,
+      "p": 1,
+      "b": [135, 646, 146, 715]
+    },
+    "dueDate": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "lines": [
+      {
+        "sku": {
+          "v": "17051-01",
+          "c": 1,
+          "p": 1,
+          "b": [303, 89, 313, 138]
+        },
+        "description": {
+          "v": "Pearl & Birch Unscented Body Lotion, 16 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": [303, 202, 314, 449]
+        },
+        "qty": {
+          "v": 25,
+          "c": 1,
+          "p": 1,
+          "b": [303, 897, 313, 912]
+        },
+        "uom": {
+          "v": "EA",
+          "c": 1,
+          "p": 1,
+          "b": [303, 791, 313, 806]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "17165-01",
+          "c": 1,
+          "p": 1,
+          "b": [328, 88, 337, 138]
+        },
+        "description": {
+          "v": "Pearl & Birch Charcoal Bar Soap, 5 oz",
+          "c": 1,
+          "p": 1,
+          "b": [327, 202, 338, 405]
+        },
+        "qty": {
+          "v": 122,
+          "c": 1,
+          "p": 1,
+          "b": [328, 892, 337, 912]
+        },
+        "uom": {
+          "v": "EA",
+          "c": 1,
+          "p": 1,
+          "b": [328, 791, 337, 806]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "17413-01",
+          "c": 1,
+          "p": 1,
+          "b": [352, 89, 362, 138]
+        },
+        "description": {
+          "v": "Pearl & Birch Coconut Body Lotion, 8 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": [352, 202, 363, 429]
+        },
+        "qty": {
+          "v": 106,
+          "c": 1,
+          "p": 1,
+          "b": [352, 892, 362, 912]
+        },
+        "uom": {
+          "v": "EA",
+          "c": 1,
+          "p": 1,
+          "b": [352, 791, 362, 806]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "17605-01",
+          "c": 1,
+          "p": 1,
+          "b": [377, 88, 387, 138]
+        },
+        "description": {
+          "v": "Pearl & Birch Unscented Body Lotion, 8 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": [377, 202, 388, 442]
+        },
+        "qty": {
+          "v": 66,
+          "c": 1,
+          "p": 1,
+          "b": [377, 898, 387, 912]
+        },
+        "uom": {
+          "v": "EA",
+          "c": 1,
+          "p": 1,
+          "b": [377, 791, 387, 806]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "17631-01",
+          "c": 1,
+          "p": 1,
+          "b": [402, 89, 411, 138]
+        },
+        "description": {
+          "v": "Pearl & Birch Volumizing Shampoo, 24 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": [402, 202, 413, 438]
+        },
+        "qty": {
+          "v": 118,
+          "c": 1,
+          "p": 1,
+          "b": [402, 892, 411, 912]
+        },
+        "uom": {
+          "v": "EA",
+          "c": 1,
+          "p": 1,
+          "b": [402, 791, 411, 806]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "17687-01",
+          "c": 1,
+          "p": 1,
+          "b": [427, 88, 436, 138]
+        },
+        "description": {
+          "v": "Pearl & Birch Daily Shampoo, 24 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": [427, 202, 437, 403]
+        },
+        "qty": {
+          "v": 20,
+          "c": 1,
+          "p": 1,
+          "b": [427, 897, 436, 912]
+        },
+        "uom": {
+          "v": "EA",
+          "c": 1,
+          "p": 1,
+          "b": [427, 791, 436, 806]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "17839-01",
+          "c": 1,
+          "p": 1,
+          "b": [451, 89, 461, 138]
+        },
+        "description": {
+          "v": "Pearl & Birch Eucalyptus Bar Soap, 5 oz",
+          "c": 1,
+          "p": 1,
+          "b": [451, 202, 462, 417]
+        },
+        "qty": {
+          "v": 67,
+          "c": 1,
+          "p": 1,
+          "b": [451, 898, 461, 912]
+        },
+        "uom": {
+          "v": "EA",
+          "c": 1,
+          "p": 1,
+          "b": [451, 791, 461, 806]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "17846-01",
+          "c": 1,
+          "p": 1,
+          "b": [476, 89, 485, 138]
+        },
+        "description": {
+          "v": "Pearl & Birch Coconut Body Lotion, 16 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": [476, 202, 486, 435]
+        },
+        "qty": {
+          "v": 37,
+          "c": 1,
+          "p": 1,
+          "b": [476, 898, 485, 912]
+        },
+        "uom": {
+          "v": "EA",
+          "c": 1,
+          "p": 1,
+          "b": [476, 791, 485, 806]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "17862-01",
+          "c": 1,
+          "p": 1,
+          "b": [501, 89, 510, 138]
+        },
+        "description": {
+          "v": "Pearl & Birch Oatmeal Bar Soap, 5 oz",
+          "c": 1,
+          "p": 1,
+          "b": [501, 202, 512, 403]
+        },
+        "qty": {
+          "v": 65,
+          "c": 1,
+          "p": 1,
+          "b": [501, 898, 510, 912]
+        },
+        "uom": {
+          "v": "EA",
+          "c": 1,
+          "p": 1,
+          "b": [501, 791, 510, 806]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      }
+    ],
+    "subtotal": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "tax": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "shipping": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "total": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    }
+  },
+  "usage": {
+    "inputTokens": 1575,
+    "outputTokens": 1749
+  },
+  "latencyMs": 5187,
+  "costUsd": 0.004845
+}

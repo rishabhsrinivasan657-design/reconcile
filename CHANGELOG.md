@@ -6,6 +6,23 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+M8: a tougher test.
+
+### Added
+- **Large test:** 600 sets with 771 expected problems, built in memory on every pull request (no AI, about a second). Reports show found, missed, and false alarms.
+- **New situations:** split invoices, split deliveries, repeated lines, repeat orders, bills resent under a new number, two problems on one line, and harmless versions of them.
+- The AI-read test grew from 20 to 40 sets (17 to 63 expected problems).
+- Orders, problems, the API, and the AI-assistant connector show every delivery and invoice and how they add up.
+
+### Changed
+- Quantities are added up over all deliveries and invoices of an order (ADR-0017). In the API, `rr` and `invoice` in line matches and comparisons are now lists.
+- Eval baseline lowered for the AI-read stages: the new sets are harder (61 of 63 found, 3 false alarms).
+
+### Fixed
+- Overcharges on a second invoice were missed; split deliveries, repeated lines, and repeat orders raised false alarms. On the large test: 114 missed → 0, 505 false alarms → 7.
+- Gemini's per-minute limit is waited out instead of stopping the run.
+- An unusable second AI reading no longer discards the first one.
+
 ## [1.0.0] - 2026-10-18
 
 M7: deploy to AWS ([PR #8](https://github.com/rishabhsrinivasan657-design/reconcile/pull/8)). With this, every milestone in the plan (M0–M7) is done: Reconcile reads purchase orders, receiving reports, and invoices with AI, matches them, explains every problem, lets a person decide, answers an AI assistant's questions, and runs online for $0.

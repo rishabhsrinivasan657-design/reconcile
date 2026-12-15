@@ -62,7 +62,7 @@ describe.skipIf(!testDbUrl)(
       await db?.$disconnect();
     });
 
-    it('20 CI sets through API + queue + worker = e2e eval, problem for problem', async () => {
+    it('every CI set through API + queue + worker = e2e eval, problem for problem', async () => {
       // 1) What the e2e eval predicts: AI reading (replayed) → matcher with hybrid pairing.
       const evalLlm = replay();
       const docs = [];
@@ -127,7 +127,7 @@ describe.skipIf(!testDbUrl)(
         }
       }
       // Wait until every document is read and every queue is idle.
-      for (let i = 0; i < 240; i++) {
+      for (let i = 0; i < 480; i++) {
         await new Promise((r) => setTimeout(r, 500));
         const pending = await db.document.count({
           where: { status: { in: ['UPLOADED', 'EXTRACTING'] } },
@@ -147,6 +147,6 @@ describe.skipIf(!testDbUrl)(
         informational: boolean;
       }[];
       expect(served.map(key).sort()).toEqual(evalKeys);
-    }, 180_000);
+    }, 300_000);
   },
 );

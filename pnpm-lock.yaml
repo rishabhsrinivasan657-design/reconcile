@@ -167,6 +167,9 @@ importers:
       '@reconcile/extraction':
         specifier: workspace:*
         version: link:../packages/extraction
+      '@reconcile/generator':
+        specifier: workspace:*
+        version: link:../packages/generator
       '@reconcile/llm':
         specifier: workspace:*
         version: link:../packages/llm

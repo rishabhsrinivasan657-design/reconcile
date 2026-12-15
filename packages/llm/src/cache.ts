@@ -9,6 +9,8 @@ export interface CacheEntry {
   model: string;
   promptVersion: string;
   data: unknown;
+  /** Set when the answer never matched the schema: why. Replay fails the same way. */
+  invalid?: string;
   usage: Usage;
   /** Latency of the original live call, replayed so evals report identical numbers. */
   latencyMs: number;

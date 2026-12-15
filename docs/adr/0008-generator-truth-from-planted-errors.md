@@ -30,4 +30,6 @@ its output can change between versions.
 - ➕ Reproducible forever. Realism (CPG names, pack sizes, prices) is under our control.
 - ➖ Two implementations of the impact rules (truth builder and M2 engine).
   That's intentional: disagreements expose bugs in one of them.
+- M8 exception: `evals/src/large.ts` may import the generator, only to build the large test's
+  sets in memory. The scorer and the matcher still may not; a lint rule enforces it.
 - ➖ The curated lists take some effort to write. About 200 SKUs is small enough.

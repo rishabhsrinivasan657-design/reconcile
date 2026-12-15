@@ -18,6 +18,11 @@ export class ReplayMiss extends Error {
   override name = 'ReplayMiss';
 }
 
+/** The model answered, but not in the required shape, even after one repair. */
+export class InvalidAnswer extends Error {
+  override name = 'InvalidAnswer';
+}
+
 export interface StructuredRequest<T> {
   purpose: 'EXTRACT' | 'FUZZY_MATCH';
   promptVersion: string;
@@ -238,7 +243,10 @@ export class LlmClient {
       ...(req.documentRef ? { documentRef: req.documentRef } : {}),
     };
 
-    const hit = this.cache.get(key);
+    const found = this.cache.get(key);
+    // A recorded bad answer is replayed as it happened; a live run asks again.
+    if (found?.invalid && this.mode === 'replay') throw new InvalidAnswer(found.invalid);
+    const hit = found?.invalid ? undefined : found;
     if (hit) {
       const data = req.schema.parse(hit.data);
       await this.sink.record({
@@ -294,22 +302,23 @@ export class LlmClient {
       costUsd,
       ...(parsed.success ? {} : { error: 'schema validation failed after repair' }),
     });
-    if (!parsed.success) {
-      throw new Error(
-        `LLM answer failed validation after one repair: ${z.prettifyError(parsed.error).slice(0, 300)}` +
-          (first.rawPreview ? ` | raw answer: ${first.rawPreview}` : ''),
-      );
-    }
-    this.cache.set(key, {
+    const entry = {
       keyParts: [...req.cacheKeyParts],
       provider: this.provider,
       model: this.model,
       promptVersion: req.promptVersion,
-      data: parsed.data,
       usage,
       latencyMs,
       costUsd,
-    });
+    };
+    if (!parsed.success) {
+      const invalid =
+        `LLM answer failed validation after one repair: ${z.prettifyError(parsed.error).slice(0, 300)}` +
+        (first.rawPreview ? ` | raw answer: ${first.rawPreview}` : '');
+      this.cache.set(key, { ...entry, data: null, invalid });
+      throw new InvalidAnswer(invalid);
+    }
+    this.cache.set(key, { ...entry, data: parsed.data });
     return {
       data: parsed.data,
       usage,

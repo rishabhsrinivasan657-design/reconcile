@@ -30,7 +30,14 @@ import {
   ReviewItem,
   ShortShipment,
 } from './schemas.ts';
-import { exceptionInclude, exceptionView, linesOf, NotFound, setsWithLatestRun } from './views.ts';
+import {
+  exceptionInclude,
+  exceptionView,
+  lineKeysOf,
+  linesOf,
+  NotFound,
+  setsWithLatestRun,
+} from './views.ts';
 import { ExtractedDocument } from '@reconcile/core';
 
 type App = FastifyInstance<
@@ -57,6 +64,8 @@ const median = (xs: number[]) => {
 };
 
 /** M5: what the website needs beyond reading (decide, correct, history, overview, live feed). */
+const total = (lines: { qty: number }[]) => lines.reduce((n, l) => n + l.qty, 0);
+
 export function registerWorkRoutes(app: App, deps: WorkDeps) {
   const { db } = deps;
   /** The one built-in user (no logins yet, see PRD non-goals). */
@@ -106,27 +115,31 @@ export function registerWorkRoutes(app: App, deps: WorkDeps) {
         if (!run || shorts.length === 0) continue;
         if (vendor && !s.vendor?.name.toLowerCase().includes(vendor.toLowerCase())) continue;
         const lines = await linesOf(db, s.documents);
-        const rr = s.documents.find((d) => d.type === 'RR');
-        const rrEx = rr
-          ? await db.extraction.findFirst({
-              where: { documentId: rr.id },
-              orderBy: { version: 'desc' },
-            })
-          : null;
-        const parsed = rrEx ? ExtractedDocument.safeParse(rrEx.data) : undefined;
-        const receivedOn = parsed?.success ? parsed.data.date : null;
-        if ((from || to) && !receivedOn) continue;
-        if (from && receivedOn! < from) continue;
-        if (to && receivedOn! > to) continue;
+        const receivedDate = new Map<string, string>();
+        for (const d of s.documents.filter((x) => x.type === 'RR')) {
+          const ex = await db.extraction.findFirst({
+            where: { documentId: d.id },
+            orderBy: { version: 'desc' },
+          });
+          const parsed = ex ? ExtractedDocument.safeParse(ex.data) : undefined;
+          if (parsed?.success) receivedDate.set(d.id, parsed.data.date);
+        }
         for (const e of shorts) {
           const keys = new Set(e.lineKeys as string[]);
-          const m = run.lineMatch.find((lm) =>
-            [lm.poLineKey, lm.rrLineKey, lm.invLineKey].some((k) => k && keys.has(k)),
-          );
+          const m = run.lineMatch.find((lm) => lineKeysOf(lm).some((k) => keys.has(k)));
           const po = m?.poLineKey ? lines.get(m.poLineKey) : undefined;
-          const got = m?.rrLineKey ? lines.get(m.rrLineKey) : undefined;
-          const inv = m?.invLineKey ? lines.get(m.invLineKey) : undefined;
-          if (!po || !got) continue;
+          const got = (m?.rrLineKeys ?? []).flatMap((k) => lines.get(k) ?? []);
+          const inv = (m?.invLineKeys ?? []).flatMap((k) => lines.get(k) ?? []);
+          if (!po || got.length === 0) continue;
+          // Several deliveries: the item is known to be short once the last one has arrived.
+          const receivedOn =
+            got
+              .flatMap((l) => receivedDate.get(l.docId) ?? [])
+              .sort()
+              .at(-1) ?? null;
+          if ((from || to) && !receivedOn) continue;
+          if (from && receivedOn! < from) continue;
+          if (to && receivedOn! > to) continue;
           out.push({
             exceptionId: e.id,
             poNumber: s.poNumber,
@@ -136,9 +149,10 @@ export function registerWorkRoutes(app: App, deps: WorkDeps) {
             description: po.description,
             uom: po.uom,
             ordered: po.qty,
-            received: got.qty,
-            billed: inv?.qty ?? null,
-            unitPrice: inv?.unitPrice ?? po.unitPrice,
+            received: total(got),
+            deliveries: got.map((l) => l.qty),
+            billed: inv.length ? total(inv) : null,
+            unitPrice: inv[0]?.unitPrice ?? po.unitPrice,
             amount: e.amount.toFixed(2),
             informational: e.informational,
             status: e.status,

@@ -90,7 +90,8 @@ IDs are stable. Design docs, tests, and PRs reference them.
 - FR-08. For lines left unmatched, use an LLM fuzzy description match that
   returns a candidate, a confidence, and reasoning. Store the reasoning.
 - FR-09. Raise these exceptions. **Each billed unit is counted at most once.**
-  For a matched line with ordered `o`, received `r`, billed `b`, PO price `pₒ`,
+  For an ordered item with ordered `o`, received `r` and billed `b` (each **added up over all
+  deliveries and invoices** of the order, M8), PO price `pₒ`,
   and invoice price `pᵢ` (tolerances configurable):
 
   | Type | Condition | Dollar impact | Informational when |
@@ -101,11 +102,16 @@ IDs are stable. Design docs, tests, and PRs reference them.
   | `PRICE_VARIANCE` | `pᵢ ≠ pₒ` | `(pᵢ − pₒ) × min(b, r)` (negative = undercharge) | never |
   | `UNMATCHED_LINE` | invoice line with no PO line / PO line never invoiced | line total / $0 | PO line never invoiced |
   | `MISSING_DOCUMENT` | set lacks RR or PO / lacks invoice (after a grace period) | invoice total / $0 | invoice missing |
-  | `DUPLICATE_INVOICE` | same vendor + invoice number, or same vendor + total within a date window | duplicate's total | never |
+  | `DUPLICATE_INVOICE` | same vendor + invoice number, or same vendor + total within a date window unless it's a split bill or a repeat order ([M8 design](milestones/M8/design.md)) | duplicate's total | never |
 
   Example: ordered 10, received 8, billed 10 at $5.00 (PO $4.80) gives
   `SHORT_SHIP` $10.00 + `PRICE_VARIANCE` $1.60 = $11.60.
   `QTY_BILLED_NOT_RECEIVED` is not also raised.
+
+  When invoices charge different prices, the last units billed are the extra ones, and a wrong
+  price is reported per invoice line ([ADR-0017](adr/0017-add-up-quantities-per-order-item.md)).
+  Example: ordered and received 10 at $8; billed 6 at $8, then 8 at $9 gives
+  `QTY_BILLED_NOT_RECEIVED` $36.00 + `PRICE_VARIANCE` $4.00.
 
 - FR-10. Each exception records its dollar impact, the lines and documents
   involved, and a human-readable explanation.
@@ -125,7 +131,7 @@ IDs are stable. Design docs, tests, and PRs reference them.
   configurable discrepancy rates, and `ground_truth.json` per set.
 - FR-16. `pnpm eval` reports extraction field P/R, match accuracy, exception
   P/R, and latency, tokens, and cost. It writes results JSON.
-- FR-17. CI runs evals on a fixed 20-set subset and fails if any metric drops
+- FR-17. CI runs evals on a fixed 40-set subset and a 600-set in-memory test, and fails if any metric drops
   more than 2 percentage points from the committed baseline.
 - FR-18. Every LLM call is logged: provider, model, prompt version, purpose,
   latency, tokens, cache hit, estimated cost, and error.
@@ -172,10 +178,10 @@ default. See `CLAUDE.md` for full detail.
 |---|---|---|
 | A1 | **Retailer deductions** are out of scope for M0–M7. The data model leaves room for a `DEDUCTION` document and exception type, and the backlog holds it. | Add it as a milestone after M5 |
 | A2 | CI runs evals in **replay mode** from a committed LLM cache. A `GEMINI_API_KEY` repo secret is needed only when a prompt version changes. | CI would need a key on every PR and spend quota |
-| A3 | Commit PDFs and ground truth for the **20-set CI subset** only. The full ~100 sets are regenerated from the seed. | Repo grows by ~20–40 MB |
+| A3 | Commit PDFs and ground truth for the **40-set CI subset** only. The full ~100 sets are regenerated from the seed. | Repo grows by ~20–40 MB |
 | A4 | A local git repo for now. The GitHub remote is added before M1's first PR (needed for Actions). | n/a |
 | A5 | Single currency (USD) and single UOM per line ("each" or "case"). No UOM conversion. | UOM conversion becomes its own feature |
-| A6 | One PO has one receiving report and one or more invoices. Partial receipts across multiple RRs are deferred. | Matching must aggregate across RRs |
+| A6 | One PO has one or more receiving reports and one or more invoices; quantities are added up (changed in M8, [ADR-0017](adr/0017-add-up-quantities-per-order-item.md)). | n/a |
 
 ## 10. Decisions log
 

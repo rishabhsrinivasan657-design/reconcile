@@ -1,7 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { GroundTruth, type DocumentFields, type TruthDocument } from '@reconcile/core';
-import pkg from '../package.json' with { type: 'json' };
 import { buildSet } from './build-set.ts';
 import type { Catalog } from './catalog/index.ts';
 import type { Rates } from './config.ts';
@@ -10,9 +9,10 @@ import { renderPdf } from './render/pdf.ts';
 import type { Location } from './render/recorder.ts';
 import { simulateScan } from './render/scan.ts';
 import { Rng } from './rng.ts';
+import { GENERATOR_VERSION } from './version.ts';
 import { expectedExceptions, expectedLineMatches } from './truth.ts';
 
-export const GENERATOR_VERSION = pkg.version;
+export { GENERATOR_VERSION };
 
 /** Apply a location transform to every field (used for scans). */
 function mapLocations(fields: DocumentFields, fn: (l: Location) => Location): DocumentFields {
@@ -75,7 +75,7 @@ export async function generateSet(
   }
 
   const truth = GroundTruth.parse({
-    schemaVersion: 1,
+    schemaVersion: 2,
     setId: spec.setId,
     seed,
     generatorVersion: GENERATOR_VERSION,

@@ -1,0 +1,565 @@
+{
+  "keyParts": ["d98e9cb5c497a133a788ce090d742e70b51a3eb9d7f5f0f46fe50501510a5d59"],
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "extract.v2",
+  "data": {
+    "docType": "RR",
+    "vendorName": {
+      "v": "Tideline Beverage Company",
+      "c": 1,
+      "p": 1,
+      "b": null
+    },
+    "docNumber": {
+      "v": "RCV-507007",
+      "c": 1,
+      "p": 1,
+      "b": null
+    },
+    "poNumber": {
+      "v": "HP-PO-107843",
+      "c": 1,
+      "p": 1,
+      "b": null
+    },
+    "date": {
+      "v": "2026-04-24",
+      "c": 1,
+      "p": 1,
+      "b": null
+    },
+    "dueDate": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "lines": [
+      {
+        "sku": {
+          "v": "TDLB12028",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Tideline Green Apple Cold-Pressed Juice, 12 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 16,
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "TDLB12092",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Tideline Grapefruit Sparkling Water, 12 fl oz 12-pk",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 7,
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "TDLB12150",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Tideline Unflavored Sparkling Water, 12 fl oz 12-pk",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 24,
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "TDLB12186",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Tideline Grapefruit Sparkling Water, 12 fl oz 8-pk",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 12,
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "TDLB12215",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Tideline Unflavored Sparkling Water, 12 fl oz 8-pk",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 55,
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "TDLB12286",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Tideline Carrot Ginger Cold-Pressed Juice, 52 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 53,
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "TDLB12287",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Tideline Carrot Ginger Cold-Pressed Juice, 12 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 25,
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "TDLB12394",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Tideline Lime Sparkling Water, 12 fl oz 12-pk",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 12,
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "TDLB12406",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Tideline Orange Cold-Pressed Juice, 12 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 52,
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "TDLB12541",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Tideline Black Cherry Sparkling Water, 12 fl oz 8-pk",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 27,
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "TDLB12590",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Tideline Green Apple Cold-Pressed Juice, 52 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 51,
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "TDLB12621",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Tideline Orange Cold-Pressed Juice, 52 fl oz",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 10,
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "TDLB12776",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Tideline Black Cherry Sparkling Water, 12 fl oz 12-pk",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 29,
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      }
+    ],
+    "subtotal": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "tax": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "shipping": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "total": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    }
+  },
+  "usage": {
+    "inputTokens": 1575,
+    "outputTokens": 2382
+  },
+  "latencyMs": 6572,
+  "costUsd": 0.0064275
+}

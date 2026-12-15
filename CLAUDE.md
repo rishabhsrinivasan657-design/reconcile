@@ -63,7 +63,7 @@ docker-compose.yml   postgres, redis (app services optional/profiled)
 
 Dependency direction: `apps/* → packages/core, packages/db`. `packages/core`
 must not import `db`, Fastify, Next, or BullMQ. It stays pure and unit-testable.
-The matching engine is a pure function: `(po, rr, inv[], config) → MatchResult`.
+The matching engine is a pure function: `(documents, config) → MatchResult`.
 
 ## Core flow
 
@@ -88,6 +88,8 @@ The matching engine is a pure function: `(po, rr, inv[], config) → MatchResult
    4. **LLM fallback only for leftover lines**: fuzzy description matching.
       It must return `{ matched_line_id | null, confidence, reasoning }`.
       The reasoning is stored and shown in the UI.
+   Quantities are added up over all deliveries and invoices of an order; the last units billed
+   are the extra ones (ADR-0017).
    Tolerances live in config (per vendor overrides later), not code.
 4. **Exceptions.** Types: `SHORT_SHIP`, `OVER_SHIP`, `PRICE_VARIANCE`,
    `QTY_BILLED_NOT_RECEIVED`, `MISSING_DOCUMENT`, `DUPLICATE_INVOICE`,
@@ -146,7 +148,9 @@ strings or numbers into the decimal type.
 - Writes `ground_truth.json` per set: the canonical field values for each
   doc, the expected line matches, the expected exceptions (type, lines, amount),
   and the bboxes of the rendered fields (we know where we drew them).
-- Golden set: ~100 sets. CI subset: a fixed list of 20 set IDs.
+- Golden set: ~100 sets. CI subset: a fixed list of 40 set IDs (20 original, 20 with the M8
+  situations: split invoices and deliveries, repeated lines, repeat orders, resends, two problems).
+- The original 60 CI documents must stay byte-identical, or their saved AI answers are lost.
 
 ## Evals (non-negotiable)
 
@@ -159,7 +163,8 @@ strings or numbers into the decimal type.
   - ops: p50/p95 latency, tokens, and est. cost per document
 - In M2, `pnpm eval` scores matching on perfect extractions (answer-key values),
   separating matching errors from extraction errors. `--subset ci|full`, `--dir`.
-- `evals/baseline.json` is committed. GitHub Actions runs the 20-set subset on
+- `evals/baseline.json` is committed. GitHub Actions runs the 40-set subset
+  and the 600-set `large` test (in memory, no AI) on
   every PR and **fails if any metric drops more than 2 percentage points**
   versus the baseline. Updating the baseline is a deliberate commit with a
   reason in its message.
@@ -183,10 +188,10 @@ corepack enable && pnpm install   # also runs prisma generate
 docker compose up -d               # postgres + redis (POSTGRES_PORT to override 5432)
 pnpm db:migrate | db:seed | db:reset
 pnpm generate --seed 42 --sets 100 --out evals/golden
-pnpm generate:ci                   # rebuild committed evals/golden-ci (20 sets)
+pnpm generate:ci                   # rebuild committed evals/golden-ci (40 sets)
 pnpm lint | typecheck | test | format
 pnpm docs:diagrams | docs:check
-pnpm eval [--stage match|extract|e2e|all] [--check-baseline | --update-baseline]
+pnpm eval [--stage match|extract|e2e|large|all] [--check-baseline | --update-baseline]
 pnpm eval:record                   # live LLM run on the CI subset (writes evals/cache)
 pnpm extract <file.pdf|png>        # read one document with the LLM
 pnpm dev                           # API (port 3001) + worker; manual at /docs

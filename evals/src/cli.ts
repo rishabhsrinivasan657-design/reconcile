@@ -1,10 +1,11 @@
 /**
- * pnpm eval [--stage match|extract|e2e|all] [--subset ci|full] [--dir <folder>]
+ * pnpm eval [--stage match|extract|e2e|large|all] [--subset ci|full] [--dir <folder>]
  *           [--live] [--provider openai] [--model gpt-6-luna] [--check-baseline] [--update-baseline]
  *
  * match:   matcher on perfect inputs (answer-key values)                     (M2)
  * extract: LLM reading accuracy vs the answer keys                           (M3)
  * e2e:     LLM reading -> matcher -> exceptions vs the answer keys           (M3)
+ * large:   matcher on 600 tougher sets built in memory, word matching only, no AI (M8)
  * extract/e2e REPLAY recorded answers from evals/cache by default (no key, no spend).
  * --live allows real calls (pnpm eval:record); every call is cached, budget-capped, rate-limited.
  */
@@ -40,13 +41,15 @@ import {
   MAX_DROP,
   METRIC_LABELS,
   readBaseline,
+  STAGES,
   writeStageBaseline,
   type Comparison,
   type Stage,
 } from './baseline.ts';
 import { scoreExtraction, type ExtractInput } from './extract-score.ts';
-import { evalsDir, loadSubset, SUBSETS, type LoadedSet, type Subset } from './load.ts';
-import { score } from './score.ts';
+import { LARGE, largeSets } from './large.ts';
+import { evalsDir, loadSubset, SUBSETS, type ScorableSet, type Subset } from './load.ts';
+import { score, type Mistake, type ScoreReport } from './score.ts';
 
 const shellKeys = snapshotShellKeys();
 const rootEnv = path.resolve(evalsDir, '../.env');
@@ -70,10 +73,10 @@ const { values } = parseArgs({
 const subset = values.subset as Subset;
 if (!(subset in SUBSETS))
   throw new Error(`--subset must be one of: ${Object.keys(SUBSETS).join(', ')}`);
-const stages: Stage[] =
-  values.stage === 'all' ? ['match', 'extract', 'e2e'] : [values.stage as Stage];
-if (!stages.every((s) => ['match', 'extract', 'e2e'].includes(s)))
-  throw new Error('--stage must be match, extract, e2e, or all');
+const stages: readonly Stage[] = values.stage === 'all' ? STAGES : [values.stage as Stage];
+if (!stages.every((s) => STAGES.includes(s)))
+  throw new Error(`--stage must be ${STAGES.join(', ')}, or all`);
+const onCiSets = stages.some((s) => s !== 'large');
 if (values.provider && !PROVIDERS.includes(values.provider as Provider))
   throw new Error(`--provider must be one of: ${PROVIDERS.join(', ')}`);
 
@@ -82,7 +85,8 @@ if (!['text', 'llm', 'hybrid'].includes(fuzzyStrategy))
   throw new Error('--fuzzy must be text, llm, or hybrid');
 
 // One LLM client for reading documents and AI line pairing; replays recordings unless --live.
-const needsLlm = fuzzyStrategy !== 'text' || stages.includes('extract') || stages.includes('e2e');
+const needsLlm =
+  onCiSets && (fuzzyStrategy !== 'text' || stages.includes('extract') || stages.includes('e2e'));
 const llmEnv = needsLlm ? loadLlmEnv() : undefined;
 const provider = (values.provider as Provider | undefined) ?? llmEnv?.LLM_PROVIDER ?? 'gemini';
 const model = values.model ?? llmEnv?.LLM_MODEL_EXTRACT ?? '';
@@ -99,11 +103,11 @@ const llm = llmEnv
       stateDir: path.resolve(evalsDir, '..', llmEnv.LLM_CACHE_DIR),
     })
   : undefined;
-const fuzzy = fuzzyFor(fuzzyStrategy, llm);
+const fuzzy = llm ? fuzzyFor(fuzzyStrategy, llm) : undefined;
 
 const dataDir = values.dir ? path.resolve(values.dir) : SUBSETS[subset];
 const subsetName = values.dir ? path.basename(dataDir) : subset;
-const sets = loadSubset(dataDir);
+const sets = onCiSets ? loadSubset(dataDir) : [];
 const generatorVersion = sets[0]?.truth.generatorVersion ?? 'unknown';
 const baselines = readBaseline();
 const gateable = !values.dir;
@@ -131,22 +135,28 @@ function gate(
   stage: Stage,
   scores: Record<string, number>,
   extra: Partial<{ provider: string; model: string; promptVersion: string }> = {},
+  test: { subset: string; sets: number; generatorVersion: string; fuzzy: FuzzyStrategy } = {
+    subset: subsetName,
+    sets: sets.length,
+    generatorVersion,
+    fuzzy: fuzzyStrategy,
+  },
 ) {
   const base = gateable ? baselines[stage] : undefined;
   const sameRun =
     base &&
-    base.subset === subsetName &&
+    base.subset === test.subset &&
     (!extra.model || base.model === extra.model) &&
-    (stage === 'extract' || (base.fuzzy ?? 'text') === fuzzyStrategy);
+    (stage === 'extract' || (base.fuzzy ?? 'text') === test.fuzzy);
   const rows = compare(scores, sameRun ? base.metrics : undefined);
   if (values['update-baseline'] && gateable) {
     writeStageBaseline({
       stage,
-      subset: subsetName,
-      sets: sets.length,
-      generatorVersion,
+      subset: test.subset,
+      sets: test.sets,
+      generatorVersion: test.generatorVersion,
       ...extra,
-      ...(stage === 'extract' ? {} : { fuzzy: fuzzyStrategy }),
+      ...(stage === 'extract' ? {} : { fuzzy: test.fuzzy }),
       metrics: scores,
     });
     console.log(`  baseline updated for stage "${stage}" (commit it with a reason)`);
@@ -154,7 +164,7 @@ function gate(
   if (values['check-baseline']) {
     if (!sameRun)
       failures.push(
-        `no ${stage} baseline for subset "${subsetName}"${extra.model ? ` and model ${extra.model}` : ''}`,
+        `no ${stage} baseline for subset "${test.subset}"${extra.model ? ` and model ${extra.model}` : ''}`,
       );
     for (const r of rows.filter((x) => x.failed))
       failures.push(`${stage}: ${METRIC_LABELS[r.metric] ?? r.metric} dropped ${r.delta}`);
@@ -163,7 +173,28 @@ function gate(
 }
 
 // ---- match (perfect inputs) ----------------------------------------------------------
-async function runMatch(docsBySet: LoadedSet[], label: string) {
+function printPerType(report: ScoreReport) {
+  console.log(
+    `\n  ${pad('problems by type', 26, true)}${pad('found', 7)}${pad('missed', 8)}${pad('false alarms', 14)}`,
+  );
+  const row = (name: string, tp: number, fn: number, fp: number) =>
+    console.log(`  ${pad(name, 26, true)}${pad(tp, 7)}${pad(fn, 8)}${pad(fp, 14)}`);
+  for (const t of report.perType) row(t.type, t.tp, t.fn, t.fp);
+  const sum = (k: 'tp' | 'fn' | 'fp') => report.perType.reduce((n, t) => n + t[k], 0);
+  row('all', sum('tp'), sum('fn'), sum('fp'));
+}
+
+function printMistakes(report: ScoreReport, show: number) {
+  // Wrong problems first: one missed line pair often explains itself through the problem it causes.
+  const isLink = (m: Mistake) => Number(m.kind.endsWith('_link'));
+  const mistakes = [...report.mistakes].sort((a, b) => isLink(a) - isLink(b));
+  console.log(
+    `\n  ${mistakes.length} mistake(s)${mistakes.length > show ? `, first ${show}:` : mistakes.length ? ':' : ''}`,
+  );
+  for (const m of mistakes.slice(0, show)) console.log(`   - ${m.kind}: ${m.key}  (${m.detail})`);
+}
+
+async function runMatch(docsBySet: ScorableSet[], label: string) {
   const pile = docsBySet.flatMap((s) => s.docs).sort((a, b) => a.id.localeCompare(b.id));
   const result = await matchDocuments(pile, fuzzy ? { fuzzy } : {});
   return { result, report: score(docsBySet, result), label };
@@ -183,13 +214,8 @@ if (stages.includes('match')) {
     `Reconcile eval · stage: match · pairing: ${fuzzyStrategy} · inputs: answer keys · subset: ${subsetName} (${report.counts.sets} sets, ${report.counts.documents} docs)`,
     rows,
   );
-  console.log(
-    `\n  ${pad('per type', 26, true)}${pad('TP', 4)}${pad('FP', 4)}${pad('FN', 4)}${pad('P', 8)}${pad('R', 8)}`,
-  );
-  for (const t of report.perType)
-    console.log(
-      `  ${pad(t.type, 26, true)}${pad(t.tp, 4)}${pad(t.fp, 4)}${pad(t.fn, 4)}${pad(t.precision.toFixed(1), 8)}${pad(t.recall.toFixed(1), 8)}`,
-    );
+  printPerType(report);
+  if (report.mistakes.length) printMistakes(report, 20);
   const fuzzy = result.groups.flatMap((g) => g.lineMatches).filter((m) => m.method === 'FUZZY');
   console.log(`\n  fuzzy (description-only) pairs: ${fuzzy.length}`);
   console.log(
@@ -200,6 +226,34 @@ if (stages.includes('match')) {
     comparison: rows,
     fuzzyLinks: fuzzy,
   };
+}
+
+// ---- large (perfect inputs, many sets, no AI) ------------------------------------------
+if (stages.includes('large')) {
+  const t0 = performance.now();
+  const large = largeSets();
+  const pile = large.flatMap((s) => s.docs).sort((a, b) => a.id.localeCompare(b.id));
+  const report = score(large, await matchDocuments(pile));
+  const seconds = (performance.now() - t0) / 1000;
+  const rows = gate(
+    'large',
+    report.scores as unknown as Record<string, number>,
+    {},
+    {
+      subset: LARGE.subset,
+      sets: LARGE.sets,
+      generatorVersion: LARGE.generator,
+      fuzzy: 'text',
+    },
+  );
+  printScores(
+    `Reconcile eval · stage: large · pairing: text (no AI) · inputs: answer keys · ${report.counts.sets} sets, ${report.counts.documents} docs, ${report.counts.trueExceptions} expected problems`,
+    rows,
+  );
+  printPerType(report);
+  printMistakes(report, 40);
+  console.log(`\n  built and matched in ${seconds.toFixed(1)} s`);
+  (results.stages as Record<string, unknown>).large = { ...report, comparison: rows };
 }
 
 // ---- extraction (needed by extract and e2e) -------------------------------------------
@@ -305,7 +359,7 @@ if (llm && (stages.includes('extract') || stages.includes('e2e'))) {
   }
 
   if (stages.includes('e2e')) {
-    const aiSets: LoadedSet[] = sets.map((s) => ({
+    const aiSets: ScorableSet[] = sets.map((s) => ({
       truth: s.truth,
       docs: s.truth.documents
         .map((d) => extracted.get(`${s.truth.setId}/${d.role}`))
@@ -337,11 +391,8 @@ if (llm && (stages.includes('extract') || stages.includes('e2e'))) {
         );
       }
     }
-    console.log(
-      `\n  ${report.mistakes.length} mistake(s)${report.mistakes.length ? ', first 10:' : ''}`,
-    );
-    for (const m of report.mistakes.slice(0, 10))
-      console.log(`   - ${m.kind}: ${m.key}  (${m.detail})`);
+    printPerType(report);
+    printMistakes(report, 20);
     (results.stages as Record<string, unknown>).e2e = {
       provider,
       model,
@@ -352,7 +403,7 @@ if (llm && (stages.includes('extract') || stages.includes('e2e'))) {
 }
 
 // ---- AI line-pairing usage (when the fuzzy strategy uses the AI) -------------------------
-if (fuzzyStrategy !== 'text') {
+if (fuzzyStrategy !== 'text' && needsLlm) {
   const calls = sink.calls.filter((c) => c.purpose === 'FUZZY_MATCH');
   const cost = calls.every((c) => c.costUsd !== null)
     ? calls.reduce((t, c) => t + (c.costUsd ?? 0), 0)

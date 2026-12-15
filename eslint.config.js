@@ -62,8 +62,10 @@ export default tseslint.config(
     },
   },
   {
-    // ADR-0008: the eval harness scores against answer-key files, never generator code.
+    // ADR-0008: the eval harness scores against answer keys, never generator code. The one
+    // exception builds the large test's sets (and their keys) in memory; it scores nothing.
     files: ['evals/**/*.ts'],
+    ignores: ['evals/src/large.ts'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -71,7 +73,8 @@ export default tseslint.config(
           patterns: [
             {
               group: ['@reconcile/generator', '@reconcile/generator/*'],
-              message: 'Evals read answer keys from disk; they must not import the generator.',
+              message:
+                'Scoring must not see how answer keys are built (ADR-0008). Only large.ts may.',
             },
           ],
         },

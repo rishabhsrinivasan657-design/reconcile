@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ExtractionAnswer } from '../src/answer.ts';
-import { buildResult, missingLinesGap } from '../src/extract.ts';
+import { InvalidAnswer, ReplayMiss, type LlmClient } from '@reconcile/llm';
+import { buildResult, extractDocument, missingLinesGap } from '../src/extract.ts';
 import { convertBox, parseIsoDate, parseMoney, toUnitPriceString } from '../src/normalize.ts';
 import { EXTRACT_PROMPT } from '../src/prompt.ts';
 
@@ -206,5 +207,44 @@ describe('lenient answer parsing (found on the first live run)', () => {
     expect(r.document?.docNumber).toBe('HP-PO-104012');
     expect(r.document?.poNumber).toBeUndefined();
     expect(r.confidence.docNumber).toBe(0.95);
+  });
+});
+
+describe('a failed self-check never loses the first reading (M8)', () => {
+  const bytes = fs.readFileSync(
+    path.resolve(import.meta.dirname, '../../../evals/golden-ci/S0023/inv-1.pdf'),
+  );
+  const skipped = { ...answer({ subtotal: f('$9,999.00') }) };
+  /** First call answers; the self-check throws. */
+  const client = (error: Error) => {
+    let calls = 0;
+    return {
+      generateStructured: async () => {
+        if (++calls > 1) throw error;
+        return {
+          data: skipped,
+          usage: { inputTokens: 1, outputTokens: 1 },
+          latencyMs: 1,
+          cacheHit: false,
+          costUsd: 0,
+          provider: 'gemini',
+          model: 'm',
+          liveCalls: 1,
+        };
+      },
+    } as unknown as LlmClient;
+  };
+  const read = (error: Error) =>
+    extractDocument(bytes, { llm: client(error), id: 'x', mime: 'application/pdf' });
+
+  it('an unusable second answer keeps the first one and asks a person to look', async () => {
+    const r = await read(new InvalidAnswer('not the right shape'));
+    expect(r.document?.lines.length).toBeGreaterThan(0);
+    expect(r.needsReview).toBe(true);
+    expect(r.reviewReasons.join()).toMatch(/self-check/);
+  });
+
+  it('any other failure (budget, quota, missing recording) still stops', async () => {
+    await expect(read(new ReplayMiss('no recording'))).rejects.toThrow('no recording');
   });
 });

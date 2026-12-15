@@ -105,8 +105,8 @@ export const ExceptionDetail = ExceptionView.extend({
     .array(
       z.object({
         po: Line.nullable(),
-        rr: Line.nullable(),
-        invoice: Line.nullable(),
+        rr: z.array(Line).describe('Every delivery of the item'),
+        invoice: z.array(Line).describe('Every invoice line for the item, earliest first'),
         method: z.string().nullable(),
         reason: z.string().nullable(),
       }),
@@ -206,12 +206,12 @@ export const SetDetail = SetSummary.omit({ documents: true }).extend({
       lineMatches: z.array(
         z.object({
           po: z.string().nullable(),
-          rr: z.string().nullable(),
-          invoice: z.string().nullable(),
+          rr: z.array(z.string()),
+          invoice: z.array(z.string()),
           method: z.string(),
           confidence: z.string().nullable(),
           reason: z.string().nullable(),
-          lines: z.object({ po: Line.nullable(), rr: Line.nullable(), invoice: Line.nullable() }),
+          lines: z.object({ po: Line.nullable(), rr: z.array(Line), invoice: z.array(Line) }),
         }),
       ),
       exceptions: z.array(ExceptionView),
@@ -232,12 +232,13 @@ export const ShortShipment = z.object({
   exceptionId: z.string(),
   poNumber: z.string(),
   vendorName: z.string().nullable(),
-  receivedOn: z.string().nullable().describe("The receiving report's date (YYYY-MM-DD)"),
+  receivedOn: z.string().nullable().describe('The date of the latest delivery (YYYY-MM-DD)'),
   sku: z.string().nullable(),
   description: z.string().describe('From the PO line (document text)'),
   uom: z.string(),
   ordered: z.number(),
-  received: z.number(),
+  received: z.number().describe('Total over all deliveries'),
+  deliveries: z.array(z.number()).describe('Quantity of each delivery'),
   billed: z.number().nullable().describe('Null when there is no invoice line'),
   unitPrice: z.string().nullable(),
   amount: z

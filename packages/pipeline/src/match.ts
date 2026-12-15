@@ -12,7 +12,7 @@ import type { Prisma, PrismaClient, SetStatus } from '@reconcile/db';
 import { audit } from './audit.ts';
 
 const DAY_MS = 86_400_000;
-const refKey = (r?: LineRef) => (r ? `${r.docId}:${r.lineNo}` : null);
+const refKey = (r: LineRef) => `${r.docId}:${r.lineNo}`;
 
 /** Stable identity of "the same problem" across match runs: type + PO + exact lines/documents. */
 export function fingerprint(poNumber: string, e: MatchGroup['exceptions'][number]): string {
@@ -36,8 +36,8 @@ export interface MatchOutcome {
 
 /**
  * "Match this PO" (M4 AC-5, AC-6, AC-14, AC-16). Collects the PO's documents, near-miss PO sets of
- * the same vendor (misread numbers), and the vendor's other invoices (duplicates); runs the
- * matcher; saves a new MatchRun; carries decisions over by fingerprint.
+ * the same vendor (misread numbers), and the vendor's other orders (to tell a duplicate invoice
+ * from a repeat order); runs the matcher on this PO only; saves a new MatchRun; carries decisions over by fingerprint.
  */
 export async function matchPurchaseOrder(
   db: PrismaClient,
@@ -57,12 +57,9 @@ export async function matchPurchaseOrder(
     ? await db.documentSet.findMany({ where: { vendorId }, include: { documents: true } })
     : [set];
   const nearSets = vendorSets.filter((s) => s.id === set.id || withinOneEdit(s.poNumber, poNumber));
-  const otherInvoices = vendorSets
-    .filter((s) => !nearSets.includes(s))
-    .flatMap((s) => s.documents.filter((d) => d.type === 'INVOICE'));
-  const candidates = [...nearSets.flatMap((s) => s.documents), ...otherInvoices].filter(
-    (d) => d.status === 'READY' || d.status === 'NEEDS_REVIEW' || d.status === 'MATCHED',
-  );
+  const candidates = [...new Set([...nearSets, ...vendorSets])]
+    .flatMap((s) => s.documents)
+    .filter((d) => d.status === 'READY' || d.status === 'NEEDS_REVIEW' || d.status === 'MATCHED');
 
   // Latest extraction of each document, as the matcher's input.
   const extracted = new Map<
@@ -82,12 +79,14 @@ export async function matchPurchaseOrder(
         createdAt: d.createdAt,
       });
   }
-  const result = await matchDocuments(
-    [...extracted.values()].map((e) => e.doc),
-    opts.fuzzy ? { fuzzy: opts.fuzzy } : {},
-  );
   const nearDocIds = new Set(nearSets.flatMap((s) => s.documents.map((d) => d.id)));
-  const groups = result.groups.filter((g) => g.documents.some((d) => nearDocIds.has(d.id)));
+  const { groups } = await matchDocuments(
+    [...extracted.values()].map((e) => e.doc),
+    {
+      ...(opts.fuzzy ? { fuzzy: opts.fuzzy } : {}),
+      only: (g) => g.docs.some((d) => nearDocIds.has(d.id)),
+    },
+  );
 
   const outcomes: MatchOutcome[] = [];
   for (const g of groups) {
@@ -128,9 +127,9 @@ export async function matchPurchaseOrder(
         await tx.lineMatch.createMany({
           data: g.lineMatches.map((m) => ({
             matchRunId: run.id,
-            poLineKey: refKey(m.po),
-            rrLineKey: refKey(m.rr),
-            invLineKey: refKey(m.inv),
+            poLineKey: m.po ? refKey(m.po) : null,
+            rrLineKeys: m.rr.map(refKey),
+            invLineKeys: m.inv.map(refKey),
             method: m.method === 'FUZZY' ? 'FUZZY_LLM' : 'SKU',
             ...(m.confidence !== undefined ? { confidence: m.confidence.toFixed(4) } : {}),
             ...(m.reason ? { reasoning: m.reason } : {}),
@@ -151,7 +150,7 @@ export async function matchPurchaseOrder(
             informational: e.informational,
             amount: e.amount,
             explanation: e.explanation,
-            lineKeys: e.lines.map((l) => `${l.docId}:${l.lineNo}`) as Prisma.InputJsonValue,
+            lineKeys: e.lines.map(refKey) as Prisma.InputJsonValue,
             documentIds: e.documentIds as Prisma.InputJsonValue,
           },
         });

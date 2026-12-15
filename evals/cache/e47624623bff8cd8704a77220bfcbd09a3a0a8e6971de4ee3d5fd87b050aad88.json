@@ -1,0 +1,527 @@
+{
+  "keyParts": ["456a0d177fe9f0faba38a3e0ac25977f3777428d37370a914c46dd304136530f"],
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "extract.v2",
+  "data": {
+    "docType": "RR",
+    "vendorName": {
+      "v": "ASHPOINT PAPER GOODS",
+      "c": 1,
+      "p": 1,
+      "b": [202, 70, 211, 228]
+    },
+    "docNumber": {
+      "v": "RCV-506529",
+      "c": 1,
+      "p": 1,
+      "b": [130, 234, 137, 311]
+    },
+    "poNumber": {
+      "v": "HP-PO-107578",
+      "c": 1,
+      "p": 1,
+      "b": [121, 660, 128, 754]
+    },
+    "date": {
+      "v": "2026-05-11",
+      "c": 1,
+      "p": 1,
+      "b": [145, 232, 153, 319]
+    },
+    "dueDate": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "lines": [
+      {
+        "sku": {
+          "v": "ASHP24049",
+          "c": 1,
+          "p": 1,
+          "b": [286, 213, 294, 281]
+        },
+        "description": {
+          "v": "Ashpoint Select-a-Size Paper Towels, 12 roll",
+          "c": 1,
+          "p": 1,
+          "b": [278, 330, 289, 652]
+        },
+        "qty": {
+          "v": 34,
+          "c": 1,
+          "p": 1,
+          "b": [288, 128, 296, 145]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [288, 157, 296, 176]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "ASHP24114",
+          "c": 1,
+          "p": 1,
+          "b": [302, 213, 310, 282]
+        },
+        "description": {
+          "v": "Ashpoint White Napkins, 250 ct",
+          "c": 1,
+          "p": 1,
+          "b": [298, 330, 307, 552]
+        },
+        "qty": {
+          "v": 45,
+          "c": 1,
+          "p": 1,
+          "b": [304, 128, 312, 143]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [304, 157, 312, 174]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "ASHP24137",
+          "c": 1,
+          "p": 1,
+          "b": [317, 213, 325, 282]
+        },
+        "description": {
+          "v": "Ashpoint Dinner 3-Ply Napkins, 250 ct",
+          "c": 1,
+          "p": 1,
+          "b": [313, 329, 324, 601]
+        },
+        "qty": {
+          "v": 55,
+          "c": 1,
+          "p": 1,
+          "b": [319, 129, 327, 144]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [319, 157, 327, 175]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "ASHP24268",
+          "c": 1,
+          "p": 1,
+          "b": [332, 213, 340, 281]
+        },
+        "description": {
+          "v": "Ashpoint 2-Ply Bath Tissue, 24 roll",
+          "c": 1,
+          "p": 1,
+          "b": [328, 330, 337, 590]
+        },
+        "qty": {
+          "v": 45,
+          "c": 1,
+          "p": 1,
+          "b": [334, 129, 342, 143]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [333, 158, 342, 175]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "ASHP24311",
+          "c": 1,
+          "p": 1,
+          "b": [348, 214, 355, 281]
+        },
+        "description": {
+          "v": "Ashpoint Recycled Paper Towels, 6 roll",
+          "c": 1,
+          "p": 1,
+          "b": [343, 330, 353, 609]
+        },
+        "qty": {
+          "v": 16,
+          "c": 1,
+          "p": 1,
+          "b": [350, 129, 357, 144]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [349, 157, 358, 175]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "ASHP24347",
+          "c": 1,
+          "p": 1,
+          "b": [363, 214, 370, 281]
+        },
+        "description": {
+          "v": "Ashpoint Kraft Napkins, 250 ct",
+          "c": 1,
+          "p": 1,
+          "b": [358, 329, 368, 552]
+        },
+        "qty": {
+          "v": 12,
+          "c": 1,
+          "p": 1,
+          "b": [365, 129, 373, 144]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [365, 157, 373, 174]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "ASHP24362",
+          "c": 1,
+          "p": 1,
+          "b": [378, 214, 386, 282]
+        },
+        "description": {
+          "v": "Ashpoint Dinner 3-Ply Napkins, 500 ct",
+          "c": 1,
+          "p": 1,
+          "b": [373, 330, 383, 605]
+        },
+        "qty": {
+          "v": 57,
+          "c": 1,
+          "p": 1,
+          "b": [380, 129, 388, 144]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [380, 157, 388, 174]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "ASHP24388",
+          "c": 1,
+          "p": 1,
+          "b": [393, 214, 401, 282]
+        },
+        "description": {
+          "v": "Ashpoint Select-a-Size Paper Towels, 6 roll",
+          "c": 1,
+          "p": 1,
+          "b": [388, 331, 396, 651]
+        },
+        "qty": {
+          "v": 41,
+          "c": 1,
+          "p": 1,
+          "b": [395, 129, 403, 143]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [395, 157, 403, 174]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "ASHP24440",
+          "c": 1,
+          "p": 1,
+          "b": [408, 214, 416, 282]
+        },
+        "description": {
+          "v": "Ashpoint Recycled Paper Towels, 12 roll",
+          "c": 1,
+          "p": 1,
+          "b": [403, 331, 412, 619]
+        },
+        "qty": {
+          "v": 56,
+          "c": 1,
+          "p": 1,
+          "b": [410, 129, 418, 144]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [410, 157, 418, 174]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "ASHP24515",
+          "c": 1,
+          "p": 1,
+          "b": [423, 214, 431, 282]
+        },
+        "description": {
+          "v": "Ashpoint 2-Ply Bath Tissue, 12 roll",
+          "c": 1,
+          "p": 1,
+          "b": [418, 331, 429, 598]
+        },
+        "qty": {
+          "v": 1,
+          "c": 1,
+          "p": 1,
+          "b": [425, 140, 432, 147]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [425, 157, 433, 174]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "ASHP24633",
+          "c": 1,
+          "p": 1,
+          "b": [437, 214, 446, 282]
+        },
+        "description": {
+          "v": "Ashpoint Recycled 2-Ply Bath Tissue, 12 roll",
+          "c": 1,
+          "p": 1,
+          "b": [434, 332, 442, 658]
+        },
+        "qty": {
+          "v": 3,
+          "c": 1,
+          "p": 1,
+          "b": [440, 140, 447, 147]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [440, 157, 448, 174]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "ASHP24656",
+          "c": 1,
+          "p": 1,
+          "b": [453, 214, 461, 282]
+        },
+        "description": {
+          "v": "Ashpoint White Napkins, 500 ct",
+          "c": 1,
+          "p": 1,
+          "b": [448, 332, 458, 555]
+        },
+        "qty": {
+          "v": 6,
+          "c": 1,
+          "p": 1,
+          "b": [455, 140, 463, 148]
+        },
+        "uom": {
+          "v": "CS",
+          "c": 1,
+          "p": 1,
+          "b": [455, 157, 463, 174]
+        },
+        "unitPrice": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": null,
+          "c": 0,
+          "p": 1,
+          "b": null
+        }
+      }
+    ],
+    "subtotal": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "tax": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "shipping": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    },
+    "total": {
+      "v": null,
+      "c": 0,
+      "p": 1,
+      "b": null
+    }
+  },
+  "usage": {
+    "inputTokens": 1575,
+    "outputTokens": 2238
+  },
+  "latencyMs": 5327,
+  "costUsd": 0.0060675
+}

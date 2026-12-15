@@ -1,0 +1,454 @@
+{
+  "keyParts": [
+    "3a369225f96b4521888de0937ee5041f8572323e358d42b43d18f9e9fcbb825d",
+    "retry:1:1132.83:16468.50"
+  ],
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "extract.v2+extract.retry.v1",
+  "data": {
+    "docType": "INVOICE",
+    "vendorName": {
+      "v": "Lumen Home Care",
+      "c": 0.9,
+      "p": 1,
+      "b": null
+    },
+    "docNumber": {
+      "v": "LMNH-5499557",
+      "c": 0.9,
+      "p": 1,
+      "b": null
+    },
+    "poNumber": {
+      "v": "HP-PO-107455",
+      "c": 0.9,
+      "p": 1,
+      "b": null
+    },
+    "date": {
+      "v": "2026-02-25",
+      "c": 0.9,
+      "p": 1,
+      "b": null
+    },
+    "dueDate": {
+      "v": "2026-04-11",
+      "c": 0.9,
+      "p": 1,
+      "b": null
+    },
+    "lines": [
+      {
+        "sku": {
+          "v": "LM-16286",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Lumen Lemon Dish Soap, 22 fl oz",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 41,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": "$27.63",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": "$1,132.83",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "LM-16424",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Lumen Free & Clear Dish Soap, 44 fl oz",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 23,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": "$49.36",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": "$1,135.28",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "LM-16885",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Lumen Unscented All-Purpose Cleaner, 128 fl oz refill",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 31,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": "$93.04",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": "$2,884.24",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "LM-16197",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Lumen Citrus All-Purpose Cleaner, 32 fl oz",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 45,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": "$34.34",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": "$1,545.30",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "LM-16321",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Lumen Fresh Linen Laundry Detergent, 64 loads",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 22,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": "$66.06",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": "$1,453.32",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "LM-16684",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Lumen Lavender All-Purpose Cleaner, 128 fl oz refill",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 25,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": "$96.31",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": "$2,407.75",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "LM-16309",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Lumen Free & Clear Dish Soap, 22 fl oz",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 41,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": "$30.80",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": "$1,262.80",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "LM-16861",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Lumen Unscented All-Purpose Cleaner, 32 fl oz",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 19,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": "$35.00",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": "$665.00",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "LM-16171",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Lumen Free & Clear Laundry Detergent, 64 loads",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 13,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": "$71.54",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": "$930.02",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        }
+      },
+      {
+        "sku": {
+          "v": "LM-16115",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "description": {
+          "v": "Lumen Grapefruit Dish Soap, 44 fl oz",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "qty": {
+          "v": 58,
+          "c": 0.5,
+          "p": 1,
+          "b": null
+        },
+        "uom": {
+          "v": "CS",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "unitPrice": {
+          "v": "$52.62",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        },
+        "lineTotal": {
+          "v": "$3,051.96",
+          "c": 0.9,
+          "p": 1,
+          "b": null
+        }
+      }
+    ],
+    "subtotal": {
+      "v": "$16,468.50",
+      "c": 0.9,
+      "p": 1,
+      "b": null
+    },
+    "tax": {
+      "v": "$1,152.80",
+      "c": 0.9,
+      "p": 1,
+      "b": null
+    },
+    "shipping": {
+      "v": "$0.00",
+      "c": 0.9,
+      "p": 1,
+      "b": null
+    },
+    "total": {
+      "v": "$17,621.30",
+      "c": 0.9,
+      "p": 1,
+      "b": null
+    }
+  },
+  "usage": {
+    "inputTokens": 3307,
+    "outputTokens": 5430
+  },
+  "latencyMs": 15041,
+  "costUsd": 0.0145671
+}

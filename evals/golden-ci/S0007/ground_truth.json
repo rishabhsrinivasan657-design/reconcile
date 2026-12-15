@@ -1,8 +1,8 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "setId": "S0007",
   "seed": 42,
-  "generatorVersion": "0.5.0",
+  "generatorVersion": "0.6.0",
   "poNumber": "HP-PO-104115",
   "vendorCode": "NRTF",
   "documents": [
@@ -574,13 +574,21 @@
   "lineMatches": [
     {
       "po": "po:1",
-      "rr": "rr:2",
-      "inv": "inv-1:1"
+      "rr": [
+        "rr:2"
+      ],
+      "inv": [
+        "inv-1:1"
+      ]
     },
     {
       "po": "po:2",
-      "rr": "rr:1",
-      "inv": "inv-1:2"
+      "rr": [
+        "rr:1"
+      ],
+      "inv": [
+        "inv-1:2"
+      ]
     }
   ],
   "exceptions": [],

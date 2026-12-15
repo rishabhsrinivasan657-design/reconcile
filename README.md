@@ -42,7 +42,7 @@ evaluation set at the same time.
 
 ```bash
 pnpm generate --seed 42 --sets 100 --out evals/golden   # full golden set (not committed)
-pnpm generate:ci                                        # rebuild the committed 20-set CI subset
+pnpm generate:ci                                        # rebuild the committed 40-set CI subset
 pnpm generate:samples                                   # README thumbnails
 ```
 
@@ -130,23 +130,32 @@ validated by the Zod schema in `packages/core`. Excerpt from
 `pnpm eval` runs the matcher on the answer keys' documents (all sets mixed into
 one pile), compares its decisions with the answer keys, and prints a scoreboard:
 
-```
-Reconcile eval · stage: match · inputs: answer keys · subset: ci (20 sets, 60 docs)
+| What is tested | Expected problems | Found | Missed | False alarms |
+|---|---|---|---|---|
+| **Large test:** 600 sets of documents, matching rules only (no AI) | 771 | 771 | 0 | 7 |
+| **Matching rules** on the 40 committed sets | 63 | 63 | 0 | 0 |
+| **AI reads the 40 sets** (127 PDFs and scans), then matching | 63 | 61 | 2 | 3 |
 
-  metric                  score  baseline   change
-  grouping accuracy       100.0      100.0     +0.0
-  link precision          100.0      100.0     +0.0
-  link recall             100.0      100.0     +0.0
-  exception precision     100.0      100.0     +0.0
-  exception recall        100.0      100.0     +0.0
-  amount accuracy         100.0      100.0     +0.0
-  ...
-  ✓ within 2 points of baseline
-```
+About half the large test's sets hold situations real paperwork has: split invoices, split deliveries, the same
+item on two lines, repeat orders, a bill sent twice under a new number, and two problems on one
+line. Many are harmless on purpose, so a tool that cries wolf loses points.
+
+**What it still gets wrong**, in full:
+- **Large test, 7 false alarms** (sets S0006, S0077, S0335): an invoice names an item in very
+  different words ("Unscented Body Lotion" became "Fragrance Free Moisturizing Cream"), so its lines
+  stay unpaired. This test uses word matching only; the real system also asks the AI.
+- **AI-read test, 5 mistakes from two scans:** on S0227 the AI returned 1 of 12 invoice lines (2
+  missed, 2 false alarms); on S0320 it read $27.45 as $2,745.00 (1 false alarm). The math checks
+  flagged both, so the app sends them to review and marks their results provisional until a person
+  corrects them. The scoreboard counts them as mistakes, because no person steps in there.
+- The AI also misread the date on 12 of 127 documents. No result changed, but only one was flagged
+  (backlog B-34).
 
 | Command | What it does |
 |---|---|
-| `pnpm eval` | Score the committed 20-set CI subset |
+| `pnpm eval` | Score the matching rules on the committed 40-set CI subset |
+| `pnpm eval --stage large` | Build and score the 600-set large test (about a second, no AI) |
+| `pnpm eval --stage all` | Everything, including the AI's reading, replayed from saved answers |
 | `pnpm eval --subset full` | Score `evals/golden` (run `pnpm generate` first) |
 | `pnpm eval --dir <folder>` | Score any generated folder |
 | `pnpm eval --check-baseline` | Fail if any score drops more than 2 points (runs in CI on every PR) |
@@ -155,9 +164,9 @@ Reconcile eval · stage: match · inputs: answer keys · subset: ci (20 sets, 60
 Each run writes `evals/results/*.json` with every mistake and every
 description-based pairing and its reason.
 
-**Why 100?** In M2 the matcher receives *perfect* inputs (the answer keys'
-values), so this measures the matching rules alone. Scores will drop once M3
-reads real PDFs with an LLM, and that drop is exactly what the next milestone measures.
+**What this doesn't prove:** the documents are made up and the matching rules were improved using this
+same large test. Eight other random batches of 600 sets gave the same picture (about 6,400 problems,
+none missed, 7–21 false alarms each), but real paperwork will be messier.
 
 ## The website
 
@@ -400,7 +409,7 @@ packages/mcp         The AI-assistant connector (MCP server): six read-only tool
 infra/               Terraform for the AWS deploy (server, CloudFront, secrets, budgets)
 deploy/              Production image, containers, Caddy, and the server's update script
 packages/extraction  PDF/scan → typed document with confidence, checks, review flag
-evals/               Eval harness (pnpm eval), baseline.json, committed 20-set CI subset
+evals/               Eval harness (pnpm eval), baseline.json, committed 40-set CI subset
 docs/                PRD, architecture, ADRs, milestone docs, learning log
 ```
 

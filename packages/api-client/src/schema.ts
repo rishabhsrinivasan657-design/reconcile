@@ -769,8 +769,8 @@ export interface paths {
                                 matchedAt: string;
                                 lineMatches: {
                                     po: string | null;
-                                    rr: string | null;
-                                    invoice: string | null;
+                                    rr: string[];
+                                    invoice: string[];
                                     method: string;
                                     confidence: string | null;
                                     reason: string | null;
@@ -796,7 +796,7 @@ export interface paths {
                                             uom: string;
                                             unitPrice: string | null;
                                             lineTotal: string | null;
-                                        } | null;
+                                        }[];
                                         invoice: {
                                             docId: string;
                                             docNumber: string | null;
@@ -807,7 +807,7 @@ export interface paths {
                                             uom: string;
                                             unitPrice: string | null;
                                             lineTotal: string | null;
-                                        } | null;
+                                        }[];
                                     };
                                 }[];
                                 exceptions: {
@@ -1118,6 +1118,7 @@ export interface paths {
                                     unitPrice: string | null;
                                     lineTotal: string | null;
                                 } | null;
+                                /** @description Every delivery of the item */
                                 rr: {
                                     docId: string;
                                     docNumber: string | null;
@@ -1128,7 +1129,8 @@ export interface paths {
                                     uom: string;
                                     unitPrice: string | null;
                                     lineTotal: string | null;
-                                } | null;
+                                }[];
+                                /** @description Every invoice line for the item, earliest first */
                                 invoice: {
                                     docId: string;
                                     docNumber: string | null;
@@ -1139,7 +1141,7 @@ export interface paths {
                                     uom: string;
                                     unitPrice: string | null;
                                     lineTotal: string | null;
-                                } | null;
+                                }[];
                                 method: string | null;
                                 reason: string | null;
                             }[];
@@ -1362,14 +1364,17 @@ export interface paths {
                             exceptionId: string;
                             poNumber: string;
                             vendorName: string | null;
-                            /** @description The receiving report's date (YYYY-MM-DD) */
+                            /** @description The date of the latest delivery (YYYY-MM-DD) */
                             receivedOn: string | null;
                             sku: string | null;
                             /** @description From the PO line (document text) */
                             description: string;
                             uom: string;
                             ordered: number;
+                            /** @description Total over all deliveries */
                             received: number;
+                            /** @description Quantity of each delivery */
+                            deliveries: number[];
                             /** @description Null when there is no invoice line */
                             billed: number | null;
                             unitPrice: string | null;

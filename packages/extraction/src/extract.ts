@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { Decimal, ExtractedDocument, type ExtractedLine } from '@reconcile/core';
-import type { LlmClient, Usage } from '@reconcile/llm';
+import { InvalidAnswer, type LlmClient, type Usage } from '@reconcile/llm';
 import { ExtractionAnswer, type AnswerField } from './answer.ts';
 import {
   clamp01,
@@ -75,30 +75,41 @@ export async function extractDocument(
   // Ask once more with the evidence; keep the retry only if it actually fixes the totals.
   const gap = missingLinesGap(built);
   if (gap) {
-    const retry = await opts.llm.generateStructured({
-      purpose: 'EXTRACT',
-      promptVersion: `${EXTRACT_PROMPT.version}+${EXTRACT_PROMPT.retryVersion}`,
-      system: EXTRACT_PROMPT.system,
-      userText: `${EXTRACT_PROMPT.user(images.length)}\n\n${EXTRACT_PROMPT.retry(gap.listed, gap.sum, gap.subtotal)}`,
-      images,
-      schema: ExtractionAnswer,
-      jsonShape: EXTRACT_PROMPT.jsonShape,
-      cacheKeyParts: [fileHash, `retry:${gap.listed}:${gap.sum}:${gap.subtotal}`],
-      maxOutputTokens: 16_000,
-      documentRef: `${opts.id} (self-check)`,
-    });
-    const second = buildResult(retry.data, opts.id, threshold);
-    usage = {
-      inputTokens: usage.inputTokens + retry.usage.inputTokens,
-      outputTokens: usage.outputTokens + retry.usage.outputTokens,
-    };
-    costUsd = costUsd === null || retry.costUsd === null ? null : costUsd + retry.costUsd;
-    latencyMs += retry.latencyMs;
-    cacheHit = cacheHit && retry.cacheHit;
-    if (!missingLinesGap(second) && second.document) {
-      built = { ...second, reviewReasons: [...second.reviewReasons] };
+    const retry = await opts.llm
+      .generateStructured({
+        purpose: 'EXTRACT',
+        promptVersion: `${EXTRACT_PROMPT.version}+${EXTRACT_PROMPT.retryVersion}`,
+        system: EXTRACT_PROMPT.system,
+        userText: `${EXTRACT_PROMPT.user(images.length)}\n\n${EXTRACT_PROMPT.retry(gap.listed, gap.sum, gap.subtotal)}`,
+        images,
+        schema: ExtractionAnswer,
+        jsonShape: EXTRACT_PROMPT.jsonShape,
+        cacheKeyParts: [fileHash, `retry:${gap.listed}:${gap.sum}:${gap.subtotal}`],
+        maxOutputTokens: 16_000,
+        documentRef: `${opts.id} (self-check)`,
+      })
+      // An unusable second answer must not cost us the first one. Other errors still stop.
+      .catch((e: unknown) => {
+        if (e instanceof InvalidAnswer) return undefined;
+        throw e;
+      });
+    if (!retry) {
+      built.reviewReasons.push('self-check retry gave no usable answer');
+      built.needsReview = true;
     } else {
-      built.reviewReasons.push('self-check retry did not fix the line totals');
+      const second = buildResult(retry.data, opts.id, threshold);
+      usage = {
+        inputTokens: usage.inputTokens + retry.usage.inputTokens,
+        outputTokens: usage.outputTokens + retry.usage.outputTokens,
+      };
+      costUsd = costUsd === null || retry.costUsd === null ? null : costUsd + retry.costUsd;
+      latencyMs += retry.latencyMs;
+      cacheHit = cacheHit && retry.cacheHit;
+      if (!missingLinesGap(second) && second.document) {
+        built = { ...second, reviewReasons: [...second.reviewReasons] };
+      } else {
+        built.reviewReasons.push('self-check retry did not fix the line totals');
+      }
     }
   }
 
